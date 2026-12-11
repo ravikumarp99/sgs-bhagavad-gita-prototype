@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#a9d4ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SGS Gita" />
+  <title>SGS Bhagavad Gita — Interactive Mobile Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+    }
+    .phone-font {
+      font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Quicksand', system-ui, -apple-system, sans-serif;
+    }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 767px) {
+      body {
+        background: #a9d4ff;
+        overflow: hidden;
+      }
+      .mobile-full-app {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+      }
+      .mobile-no-bezel {
+        padding: 0 !important;
+        border-radius: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+      }
+    }
+    .krishna-bg {
+      background:
+        radial-gradient(circle at 14% 8%, rgba(254, 240, 138, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(125, 211, 252, 0.78) 0%, transparent 46%),
+        radial-gradient(circle at 82% 78%, rgba(165, 180, 252, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 16% 84%, rgba(103, 232, 249, 0.55) 0%, transparent 46%),
+        linear-gradient(165deg, #d7ecff 0%, #a9d4ff 42%, #9bc5fb 72%, #c9ddff 100%);
+    }
+    .krishna-path-bg {
+      background:
+        radial-gradient(circle at 85% 8%, rgba(254, 240, 138, 0.65) 0%, transparent 38%),
+        radial-gradient(circle at 12% 92%, rgba(167, 243, 208, 0.70) 0%, transparent 44%),
+        linear-gradient(180deg, #1d4ed8 0%, #3b82f6 22%, #bae6fd 48%, #dcfce7 76%, #bbf7d0 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 26px rgba(30, 64, 140, 0.11), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    }
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.90), rgba(254, 243, 199, 0.84));
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      box-shadow: 0 10px 24px rgba(180, 110, 20, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .glass-blue {
+      background: linear-gradient(145deg, rgba(239, 246, 255, 0.90), rgba(219, 234, 254, 0.82));
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(147, 197, 253, 0.80);
+      box-shadow: 0 10px 24px rgba(30, 64, 175, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1.5px solid rgba(147, 197, 253, 0.75);
+      box-shadow: inset 0 2px 4px rgba(30, 64, 140, 0.05);
+    }
+    .glass-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+      outline: none;
+    }
+    .glossy-btn {
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+    .glossy-gold-btn {
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.50);
+    }
+    .glossy-green-btn {
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+    .sticker-frame {
+      background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.98) 0%, rgba(254,243,199,0.72) 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.18), 0 0 0 1.5px rgba(251, 191, 36, 0.48);
+    }
+    .step-pill {
+      background: linear-gradient(180deg, rgba(255, 253, 244, 0.97) 0%, rgba(254, 249, 231, 0.94) 100%);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.16), inset 0 1.5px 0 rgba(255,255,255,1);
+    }
+    .glass-nav {
+      background: rgba(248, 252, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 -10px 30px rgba(30, 64, 140, 0.14);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.25); border-radius: 999px; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <!-- Top Prototype Switcher Bar -->
+  <header class="hidden md:block sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-5 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 via-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-sm">🦚</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-[var(--foreground)] truncate">SGS Bhagavad Gita App — Prototype v3 (Unified Visual Design)</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Journey Timeline + Storybook Intro • #6 Side-by-Side Track Chooser • 8-Step Bal Krishna Path • Illustrated Store &amp; Meanings</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="simulateBroadcastEvent()" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition cursor-pointer">
+            Simulate Event Push
+          </button>
+          <button onclick="resetDemoState()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+      <div id="role-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto p-0 md:px-5 md:py-5 grid grid-cols-1 lg:grid-cols-12 gap-0 md:gap-6 items-start">
+
+    <!-- Phone Frame Column -->
+    <div class="lg:col-span-7 flex justify-center">
+      <div class="mobile-no-bezel relative w-full max-w-[404px] rounded-[44px] p-[10px] bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800 shadow-2xl border border-slate-700/80">
+        <div class="hidden md:flex absolute top-[18px] left-1/2 -translate-x-1/2 w-24 h-5 rounded-full bg-slate-950 z-20 items-center justify-end pr-2">
+          <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+        </div>
+
+        <div id="phone-screen" class="mobile-full-app phone-font krishna-bg text-slate-800 relative rounded-[35px] overflow-hidden flex flex-col h-[765px] max-h-[85vh] select-none">
+
+          <!-- Status Bar -->
+          <!-- Compact Mobile-Only Role Switcher Strip (collapsible for pure native feel) -->
+          <div id="mobile-role-strip" class="md:hidden shrink-0 z-30 bg-blue-950/90 text-white px-2.5 pt-2 pb-1.5 backdrop-blur-md border-b border-white/15">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-extrabold text-amber-300 tracking-wide">🦚 Preview Role:</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="simulateBroadcastEvent()" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-bold">🔔 Push</button>
+                <button onclick="toggleMobileBar()" class="px-2 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold">Hide</button>
+              </div>
+            </div>
+            <div id="mobile-role-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+          <button id="mobile-role-show-btn" onclick="toggleMobileBar()" class="hidden md:hidden fixed top-2 right-2 z-40 px-2.5 py-1 rounded-full bg-blue-950/85 text-amber-200 text-[11px] font-extrabold shadow-lg border border-amber-300/40">Switch Role ▾</button>
+          <div id="status-bar" class="hidden md:flex items-center justify-between px-6 pt-3 pb-1.5 text-xs font-bold text-slate-800 shrink-0 z-10">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5" title="Screenshot protection active">
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white/80 text-[11px] font-bold text-blue-900 border border-white">🛡️ No-SS</span>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 18h2v-4H2v4zm4 0h2v-7H6v7zm4 0h2V8h-2v10zm4 0h2V5h-2v13zm4 0h2V2h-2v16z"/></svg>
+              <div class="w-5 h-2.5 rounded-sm border border-current p-[1px] flex items-center">
+                <div class="w-3.5 h-full bg-emerald-500 rounded-[1px]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Push Banner -->
+          <div id="push-banner" class="hidden absolute top-11 left-3 right-3 z-40 animate-pop"></div>
+
+          <!-- App Top Bar -->
+          <div id="app-topbar" class="px-4 pt-1 pb-2.5 flex items-center justify-between gap-2 shrink-0 z-10"></div>
+
+          <!-- Scrollable Content -->
+          <div id="app-body" class="flex-1 overflow-y-auto phone-scroll px-4 pb-24 space-y-3.5"></div>
+
+          <!-- Toast -->
+          <div id="phone-toast" class="hidden absolute bottom-24 left-4 right-4 z-40 animate-pop"></div>
+
+          <!-- Modal / Lightbox -->
+          <div id="phone-modal" class="hidden absolute inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-3"></div>
+
+          <!-- Bottom Navigation Bar -->
+          <nav id="bottom-nav" class="glass-nav safe-bottom absolute bottom-0 left-0 right-0 px-3 pt-2 pb-4 z-20"></nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Context & Quick Jumps -->
+    <aside class="hidden md:block lg:col-span-5 space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Active Preview Context</span>
+          <span id="ctx-role-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+        </div>
+        <h2 id="ctx-title" class="text-base font-bold text-[var(--foreground)]"></h2>
+        <p id="ctx-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+        <div id="ctx-bullets" class="space-y-1.5 text-xs text-[var(--foreground)] pt-1"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">Quick Jump to Highlight Screens (v3)</h3>
+        <div class="flex flex-wrap gap-1.5" id="quick-jumps"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">New in Prototype v3 (From Your Sample Screens)</h3>
+        <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <li>• <strong class="text-[var(--foreground)]">SGS BG Introduction (#4 + #2):</strong> Switch between the authentic <em>Winding Milestone Journey</em> and the 5-card <em>Paginated Storybook Reader</em> (tap any milestone to open its story page + Guinness &amp; PM Modi photos).</li>
+          <li>• <strong class="text-[var(--foreground)]">Choose Your Journey (#6):</strong> Side-by-side glossy illustrated <em>Memorize &amp; Recite</em> and <em>Fluent Reader</em> cards inside Srimad Bhagavad Gita Hub + <em>Direct Exam</em> pill below.</li>
+          <li>• <strong class="text-[var(--foreground)]">8-Step Bal Krishna Path (#7):</strong> Tap <em>Know More</em> on Memorize &amp; Recite to open the scenic Krishna-guided 8-step certification path (each pill is tappable for details + live highlight for enrolled students!).</li>
+          <li>• <strong class="text-[var(--foreground)]">Illustrated Store &amp; Meanings (#8):</strong> Custom glossy <em>Saraswati Veena &amp; Books</em> tile for Raga Ragini Store and <em>Teacher with Kids</em> banner for BG Meanings Classes.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+<script>
+const ASSETS = {
+  event1: "./assets/event_1.jpg",
+  event2: "./assets/event_2.jpg",
+  event3: "./assets/event_3.jpg",
+  event4: "./assets/event_4.jpg",
+  guinness: "./assets/guinness.jpg",
+  pmLetter: "./assets/pm_letter.jpg",
+  krishna: "./assets/krishna.jpg",
+  lalitha: "./assets/lalitha.jpg",
+  vishnu: "./assets/vishnu.jpg",
+  rama: "./assets/rama.jpg",
+  memoryKid: "./assets/memory_kid.jpg",
+  fluentKid: "./assets/fluent_kid.jpg",
+  meaningsArt: "./assets/meanings.jpg",
+  veenaStore: "./assets/veena_store.jpg"
+};
+
+const SUBSTITUTE_TEACHERS = [
+  'Smt. Vidya Shankar (Available)',
+  'Smt. Uma Maheshwari (Available)',
+  'Sri Harish Bhat (Available)',
+  'Smt. Savitri Rao (Available)'
+];
+
+const INTRO_PAGES = [
+  {
+    date: 'August 2015',
+    badge: 'The Vision Begins!',
+    short: '43 children • 700 shlokas',
+    icon: '🌟',
+    tone: 'bg-amber-50/95 border-amber-300',
+    pill: 'bg-orange-500',
+    heading: 'The Beginning of a Divine Vision',
+    body: [
+      'Pujya Sri Swamiji envisioned the Bhagavad Gita Mahayajna in August 2015. His wish was that at least 18 children should memorize all 18 chapters of the Bhagavad Gita.',
+      'The response was remarkable: 43 children between ages 7 and 16 memorized all 700 shlokas in less than ten months, improving their memory, concentration, and studies.'
+    ]
+  },
+  {
+    date: 'July 2016',
+    badge: 'First Gita Mahayajna!',
+    short: 'Free global online classes begin',
+    icon: '🔥',
+    tone: 'bg-orange-50/95 border-orange-300',
+    pill: 'bg-teal-600',
+    heading: 'First Gita Mahayajna & Free Online Classes',
+    body: [
+      'In July 2016, Pujya Swamiji conducted the first Gita Mahayajna with this inaugural batch, laying the foundation for the SGS Gita Foundation.',
+      'Datta Peetham began free online classes worldwide so students learn error-free pronunciation, take exams for certification, and receive gold medals for top grades.'
+    ]
+  },
+  {
+    date: 'August 2022',
+    badge: 'Guinness World Record!',
+    short: 'Gita Sahasragala • Texas • 1,500+ Memorizers & 700+ Fluent',
+    icon: '🏆',
+    tone: 'bg-sky-50/95 border-sky-300',
+    pill: 'bg-blue-600',
+    heading: 'A Historic Milestone — Guinness World Record',
+    hasPhotos: true,
+    body: [
+      'On 13 August 2022 at Allen Event Center, Allen, Texas, USA, over 1,500 Memorizers and ~700 Fluent Readers (ages 5 to 85 across 13+ countries) achieved a Guinness World Record.',
+      'The programme also received heartfelt appreciation from the Hon\'ble Prime Minister of India, Shri Narendra Modi.'
+    ]
+  },
+  {
+    date: '2026',
+    badge: 'Our Big Global Family!',
+    short: '10,000+ Memorizers • 25,000+ Fluent Readers',
+    icon: '🌍',
+    tone: 'bg-yellow-50/95 border-yellow-300',
+    pill: 'bg-amber-500',
+    heading: 'From Historic Milestone to Worldwide Movement',
+    body: [
+      'By 2026, the programme expanded to more than 10,000 Memorizers and over 25,000 Fluent Readers across India and countries worldwide.',
+      'Large-scale Sampoorna Bhagavad Gita Parayanas continue to revive India\'s ancient spiritual glory across homes and families.'
+    ]
+  },
+  {
+    date: 'March 2026',
+    badge: 'Hyderabad Mahayajna',
+    short: 'GMC Balayogi Indoor Stadium • 10,000 Aspirants',
+    icon: '🏟️',
+    tone: 'bg-rose-50/95 border-rose-300',
+    pill: 'bg-rose-500',
+    heading: 'Grand Gita Mahayajna & A Sacred Yajna for All',
+    body: [
+      'On 22 March 2026, a grand Sampoorna Bhagavad Gita Parayana Mahayajna was held at GMC Balayogi Indoor Stadium, Hyderabad with 10,000 Gita aspirants.',
+      'Whether Memorizers, Fluent Readers, teachers, parents, or volunteers—let us all join the free classes and carry Sri Krishna\'s eternal message to every home. Jaya Guru Datta!'
+    ]
+  }
+];
+
+const MEMORY_PATH_STEPS = [
+  { num: 1, title: 'Registration', short: 'Enroll for the free online course', detail: 'Apply online during May/June or Dec/Jan open batches, or join the Waitlist Queue to get notified automatically.', icon: '📋', color: 'from-purple-500 to-violet-600' },
+  { num: 2, title: 'Batch Allocation', short: 'Join a suitable time slot', detail: 'Choose a convenient Morning, Afternoon, or Evening batch time slot suited for school kids and working families.', icon: '👥', color: 'from-amber-400 to-orange-500' },
+  { num: 3, title: 'Weekly Classes', short: 'Days 1–2 Common • Days 3–5 Batch', detail: 'First 2 days are Common Classes across batches to learn exact pronunciation; next 3 days are batch-specific individual recitation with teacher corrections.', icon: '▶️', color: 'from-rose-500 to-red-500' },
+  { num: 4, title: 'Weekly Exams', short: '20 shlokas/wk • 2-letter A–C grade', detail: 'Book your weekend slot every Friday. Graded with 2 letters (A–C): 1st Letter = Pronunciation, 2nd Letter = Memory.', icon: '📝', color: 'from-blue-500 to-sky-600' },
+  { num: 5, title: 'Revision Tests', short: '9 weeks • 2 chapters per week', detail: 'After completing all 18 chapters (~1 year), strengthen recall through 9 weekly revision tests covering 2 chapters each week.', icon: '📖', color: 'from-emerald-500 to-green-600' },
+  { num: 6, title: 'Pre-Final Exam', short: 'Random shlokas across chapters', detail: 'Verifies readiness across chapters by testing randomly selected shlokas before entering the Final examination.', icon: '🏆', color: 'from-amber-500 to-yellow-500' },
+  { num: 7, title: 'Final Examination', short: 'Certification by Datta Peetham', detail: 'Shlokas asked randomly from all 18 chapters plus BG Dhyana Shlokas and BG Mahathyam.', icon: '🏅', color: 'from-orange-500 to-amber-600' },
+  { num: 8, title: 'Receive Certificate', short: 'Gold Medal & Permanent BG ID', detail: 'Earn your Permanent BG ID, Distinction Gold Medal & Certificate from Pujya Sri Swamiji, and appear in the Hall of Fame Gallery!', icon: '🎓', color: 'from-fuchsia-500 to-pink-600' }
+];
+
+const FLUENT_PATH_STEPS = [
+  { num: 1, title: 'Registration', short: 'Enroll in Fluent Reader track (Age 5+)', detail: 'Free online registration during open batch windows or join the next-batch waitlist.', icon: '📋', color: 'from-emerald-500 to-teal-600' },
+  { num: 2, title: 'Batch Allocation', short: 'Pick Morning, Afternoon, or Evening', detail: 'Join a dedicated Fluent Reader batch matched to your preferred daily time slot.', icon: '👥', color: 'from-sky-500 to-blue-600' },
+  { num: 3, title: 'Weekly Classes', short: 'Days 1–2 Common • Days 3–5 Reading', detail: 'Learn flawless Sanskrit pronunciation in 2 common days, then recite individually with book in 3 batch-specific days.', icon: '📖', color: 'from-amber-400 to-orange-500' },
+  { num: 4, title: 'Guided Audio & Script', short: 'Practice anytime via Google Drive', detail: 'Access official Datta Peetham BG audio recordings and scripts on Google Drive to build effortless flow.', icon: '🎧', color: 'from-indigo-500 to-blue-600' },
+  { num: 5, title: 'Fluent Reciter & Parayana', short: 'Join global Parayanas or upgrade to Memory', detail: 'Participate in Sampoorna BG Parayanas under Fluent Reader category, and optionally request a switch to Memory Track anytime!', icon: '🌟', color: 'from-rose-500 to-pink-500' }
+];
+
+const ROLES = [
+  { id: 'guest', label: 'Guest', name: 'Ananya', surname: 'Rao', roleTitle: 'Guest Devotee', defaultTab: 'home', tabs: 3, passedMemoryFinal: false,
+    desc: 'Minimal Krishna-blue glassy Home with glossy Veena Store, Sticker Deity Icons, Journey + Storybook Intro, and #6 Side-by-Side Track Chooser leading to the 8-Step Bal Krishna Path.',
+    bullets: ['Home Row 1 Intro/Events → Row 2 GIFT/Veena Store → Row 3–4 Deity Stickers', 'Intro offers both Winding Milestone Journey (#4) & Paginated Storybook (#2)', 'BG Hub features #6 Dual-Card Chooser → Know More opens #7 8-Step Krishna Path'] },
+  { id: 'student_mem', label: 'Memory Student', name: 'Aarav', surname: 'Kulkarni', roleTitle: 'BG Memory Student', defaultTab: 'dashboard', tabs: 4, studentIds: ['BG-MEM-2026-1042'], passedMemoryFinal: false,
+    desc: 'Features the kid-friendly "Your Gita Journey: Step 4 of 8" progress bar linking directly into the Bal Krishna Learning Path, plus 2-day Common / 3-day Batch schedule & 2-letter A/B/C exam grades.',
+    bullets: ['Tap "Your Gita Journey" bar to see current Step 4 glowing on Bal Krishna Path', '2-Letter Grades: 1st = Pronunciation (A–C), 2nd = Memory (A–C)', 'ID Card & Dress status stays hidden until Memory Final exam is passed'] },
+  { id: 'fluent', label: 'Fluent Reader', name: 'Meenakshi', surname: 'Iyer', roleTitle: 'BG Fluent Reader', defaultTab: 'dashboard', tabs: 4, studentIds: ['BG-FLU-2025-4418'], passedMemoryFinal: false,
+    desc: 'Active or Completed Fluent Reader view with Switch-to-Memory CTA, Parayana Count, Fluent-category RSVP, and direct access to BG Meanings Classes.',
+    bullets: ['Toggle Active vs Completed Fluent status right on Dashboard', 'Parayana Event RSVP auto-places user under Fluent Reader Category', 'Profile displays sample Sri Krishna photo inviting personal upload'] },
+  { id: 'certified', label: 'BG Certified', name: 'Sahasra', surname: 'Deshmukh', roleTitle: 'BG Certified (Passed Final)', defaultTab: 'dashboard', tabs: 4, bgId: 'SGS-BG-04821', passedMemoryFinal: true, idCollected: true, dressCollected: false,
+    desc: 'Passed Memory Final (Step 8 complete!). Unlocks ID Card & Dress collection status in Dashboard & Profile, plus Distinction (Join as BG Teacher) vs First Class upgrade paths.',
+    bullets: ['Passed Memory Final → ID Card & Dress status shown in Dashboard & Profile', 'Final Grade displayed in 2-letter format (AA for Distinction)', 'Parayana RSVP auto-places user under Memory Category'] },
+  { id: 'teacher', label: 'BG Teacher', name: 'Lakshmi', surname: 'Narayanan', roleTitle: 'BG Teacher + LS Student', defaultTab: 'dashboard', tabs: 4, bgId: 'SGS-BG-01109', studentIds: ['LS-2026-0315'], passedMemoryFinal: true, idCollected: true, dressCollected: true,
+    desc: 'Multi-role Dashboard switching between BG Teaching and LS Learning, with batch attendance, 2-letter exam grades, Regular/Irregular/Dropout tags, and Leave History.',
+    bullets: ['Switch cleanly between [BG Teaching] and [My Learning: LS]', 'Tap any batch tile to mark attendance & view all A/B/C exam results', 'Leave history shows Admin substitute assignments or decline comments'] },
+  { id: 'admin', label: 'Admin', name: 'Prasad', surname: 'Shastry', roleTitle: 'Program Admin', defaultTab: 'dashboard', tabs: 4, passedMemoryFinal: false,
+    desc: 'Full operational command center: offline-verified Substitute Picker & Decline Comments, Scripture/Month/Year Batch Kickoff, Week-based Class & Exam Call-Off, and SGS GIFT Monthly Subscribers.',
+    bullets: ['Teacher Leave: pick substitute teacher to approve or decline with comment', 'Call Off weekly classes & weekend exams by selecting a specific week', 'SGS GIFT Ledger shows Current Payments + Monthly Subscribers & History'] },
+  { id: 'super_admin', label: 'Super Admin', name: 'Swamiji Office', surname: 'Datta Peetham', roleTitle: 'Super Admin (View Only)', defaultTab: 'dashboard', tabs: 4, passedMemoryFinal: false,
+    desc: 'Clean, strictly View-Only executive oversight displaying Active Batches by Scripture (BG, LS, VS) with teacher/student rosters, SGS GIFT payments & subscribers, and Parayana RSVPs.',
+    bullets: ['Zero action/edit buttons — strictly read-only', 'Inspect Active Batches grouped by Scripture with teacher & student grades', 'Independent unread SGS GIFT badge + Current & Monthly Subscriber history'] }
+];
+
+const SCRIPTURE_STATS = {
+  BG: {
+    title: 'Srimad Bhagavad Gita', total: 10418, minAge: 4, maxAge: 85, lastUpdated: 'Live • Updated after 2026 Batch 1',
+    gender: { female: 7412, male: 3006 },
+    ages: [
+      { label: '4–15 yrs', count: 3890, pct: 37 }, { label: '16–20 yrs', count: 1140, pct: 11 },
+      { label: '21–25 yrs', count: 690, pct: 7 }, { label: '26–30 yrs', count: 780, pct: 8 },
+      { label: '31–60 yrs', count: 3120, pct: 30 }, { label: '61–75 yrs', count: 678, pct: 6 }, { label: '76–85 yrs', count: 120, pct: 1 }
+    ],
+    years: [{ y: '2026', c: 1210 }, { y: '2025', c: 1840 }, { y: '2024', c: 1620 }, { y: '2023', c: 1580 }, { y: '2022', c: 1530 }, { y: '2020–21', c: 1415 }, { y: '2017–19', c: 1180 }, { y: '2016', c: 43 }],
+    locations: [{ name: 'Karnataka (India)', c: 2840 }, { name: 'Telangana (India)', c: 2410 }, { name: 'Andhra Pradesh (India)', c: 1920 }, { name: 'Tamil Nadu (India)', c: 890 }, { name: 'USA (Texas, CA, NJ...)', c: 1580 }, { name: 'UAE / Dubai', c: 420 }, { name: 'UK & Others', c: 358 }]
+  },
+  LS: {
+    title: 'Sri Lalitha Sahasranama', total: 1820, minAge: 6, maxAge: 82, lastUpdated: 'Live • Updated after 2026 Batch 1',
+    gender: { female: 1510, male: 310 },
+    ages: [{ label: '4–15 yrs', count: 410, pct: 23 }, { label: '16–20 yrs', count: 180, pct: 10 }, { label: '21–25 yrs', count: 140, pct: 8 }, { label: '26–30 yrs', count: 190, pct: 10 }, { label: '31–60 yrs', count: 740, pct: 41 }, { label: '61–75 yrs', count: 135, pct: 7 }, { label: '76–82 yrs', count: 25, pct: 1 }],
+    years: [{ y: '2026', c: 460 }, { y: '2025', c: 610 }, { y: '2024', c: 480 }, { y: '2023', c: 270 }],
+    locations: [{ name: 'Karnataka (India)', c: 580 }, { name: 'Telangana (India)', c: 470 }, { name: 'USA', c: 390 }, { name: 'Andhra Pradesh', c: 260 }, { name: 'UAE & Others', c: 120 }]
+  },
+  VS: {
+    title: 'Sri Vishnu Sahasranama', total: 1140, minAge: 5, maxAge: 80, lastUpdated: 'Live • Updated after 2026 Batch 1',
+    gender: { female: 720, male: 420 },
+    ages: [{ label: '4–15 yrs', count: 390, pct: 34 }, { label: '16–20 yrs', count: 120, pct: 11 }, { label: '21–25 yrs', count: 85, pct: 7 }, { label: '26–30 yrs', count: 95, pct: 8 }, { label: '31–60 yrs', count: 350, pct: 31 }, { label: '61–75 yrs', count: 82, pct: 7 }, { label: '76–80 yrs', count: 18, pct: 2 }],
+    years: [{ y: '2026', c: 340 }, { y: '2025', c: 420 }, { y: '2024', c: 380 }],
+    locations: [{ name: 'Telangana (India)', c: 360 }, { name: 'Karnataka (India)', c: 310 }, { name: 'USA', c: 245 }, { name: 'Tamil Nadu', c: 135 }, { name: 'Others', c: 90 }]
+  }
+};
+
+let state = {};
+function initState() {
+  state = {
+    role: 'guest',
+    tab: 'home',
+    subscreen: null,
+    subParam: null,
+    prevSubscreen: null,
+    introMode: 'journey', // 'journey' (#4) | 'story' (#2)
+    introPage: 0,
+    expandedPathStep: 3,
+    fluentMode: 'active',
+    certifiedGrade: 'distinction',
+    teacherDashTab: 'teaching',
+    batchDetailTab: 'students',
+    eventSlide: 0,
+    scriptures: { ls: true, vs: true, sr: false },
+    calledOffWeek: 'Dec 14–20, 2026 (Festival Week)',
+    classesCalledOff: false,
+    examCalledOff: false,
+    bookedExamSlot: null,
+    teacherThuSubmitted: false,
+    batchOpen: true,
+    parayanaTotalToday: 2,
+    uploadedPhotoByRole: {},
+    galleryScripture: 'BG',
+    gallerySearch: '',
+    galleryFilterType: 'all',
+    galleryFilterVal: 'All',
+    galleryPhotosLoaded: false,
+    galleryLoading: false,
+    donorTab: 'current',
+    superScriptureTab: 'BG',
+    faqOpen: null,
+    giftTab: 'monthly',
+    studentExams: [
+      { wk: 'Week 1', topic: 'Ch 1 (Shlokas 1–20)', status: 'completed', p: 'A', m: 'A', date: 'Oct 11' },
+      { wk: 'Week 2', topic: 'Ch 1 (Shlokas 21–47)', status: 'completed', p: 'A', m: 'B', date: 'Oct 18' },
+      { wk: 'Week 3', topic: 'Ch 2 (Shlokas 1–20)', status: 'completed', p: 'B', m: 'A', date: 'Oct 25' },
+      { wk: 'Week 4', topic: 'Ch 2 (Shlokas 21–40)', status: 'missed', p: '—', m: '—', date: 'Nov 01' },
+      { wk: 'Week 5', topic: 'Ch 2 (Shlokas 41–72)', status: 'completed', p: 'A', m: 'A', date: 'Nov 08' },
+      { wk: 'Week 6', topic: 'Ch 3 (Shlokas 1–20)', status: 'upcoming', p: '', m: '', date: 'This Weekend' }
+    ],
+    events: [
+      { id: 'ev_hyd', title: 'Sampoorna Bhagavad Gita Parayana Mahayajna', venue: 'GMC Balayogi Indoor Stadium, Hyderabad', date: '22 Mar 2027 • 7:00 AM IST', memoryCount: 1842, fluentCount: 3210, rsvpByRole: {} },
+      { id: 'ev_mys', title: 'Gita Jayanti Maha Parayana', venue: 'Nada Mantapa, Avadhoota Datta Peetham, Mysuru', date: '19 Dec 2026 • 6:30 AM IST', memoryCount: 920, fluentCount: 1455, rsvpByRole: {} }
+    ],
+    notifications: [
+      { id: 1, title: 'Upcoming Parayana: Mysuru Gita Jayanti', body: 'Admin announced Sampoorna BG Parayana at Nada Mantapa. Tap to register interest!', time: '10m ago', deepLink: 'bg_hub', unread: true, tag: 'Event' },
+      { id: 2, title: 'Friday Exam Slot Booking Open', body: 'Book your weekend slot for Week 6 (Ch 3 Shlokas 1–20).', time: '2h ago', deepLink: 'dashboard', unread: true, tag: 'Exam' },
+      { id: 3, title: 'Dec 2026 Batch Open (BG & LS)', body: 'Registrations are open. Pick your preferred time slot!', time: '1d ago', deepLink: 'bg_hub', unread: false, tag: 'Batch' }
+    ],
+    donations: [
+      { id: 1, name: 'Smt. Padma Venkat', amount: '$108', type: 'Monthly', date: 'Today, 9:15 AM', initials: 'PV', color: 'bg-rose-100 text-rose-700' },
+      { id: 2, name: 'Sri Rajesh Sharma', amount: '$251', type: 'Direct', date: 'Today, 8:40 AM', initials: 'RS', color: 'bg-amber-100 text-amber-800' },
+      { id: 3, name: 'Kum. Kavya Nair', amount: '$25', type: 'Monthly', date: 'Yesterday', initials: 'KN', color: 'bg-sky-100 text-sky-700' },
+      { id: 4, name: 'Sri Suresh Reddy', amount: '$500', type: 'Direct', date: '2 days ago', initials: 'SR', color: 'bg-emerald-100 text-emerald-700' }
+    ],
+    monthlySubscribers: [
+      { name: 'Smt. Padma Venkat', amount: '$108/mo', since: 'Jan 2024', totalMonths: 36, status: 'Active', history: ['Dec 2026 • $108 ✓', 'Nov 2026 • $108 ✓', 'Oct 2026 • $108 ✓'] },
+      { name: 'Kum. Kavya Nair', amount: '$25/mo', since: 'Jun 2025', totalMonths: 19, status: 'Active', history: ['Dec 2026 • $25 ✓', 'Nov 2026 • $25 ✓', 'Oct 2026 • $25 ✓'] },
+      { name: 'Dr. Ramesh Rao', amount: '$54/mo', since: 'Mar 2023', totalMonths: 46, status: 'Active', history: ['Dec 2026 • $54 ✓', 'Nov 2026 • $54 ✓', 'Oct 2026 • $54 ✓'] }
+    ],
+    adminUnreadDonations: 2,
+    superAdminUnreadDonations: 2,
+    approvals: [
+      { id: 'ap1', kind: 'Teacher Leave', title: 'Smt. Lakshmi Narayanan', detail: 'BG Batch 5:00–6:00 AM • Dec 14–15 (2 days)', status: 'pending', substitute: '', comment: '' },
+      { id: 'ap2', kind: 'Student Slot', title: 'Aarav Kulkarni (BG-MEM-1042)', detail: 'Requested move: 6:00 AM → 7:00 PM Evening (Verify offline vacancy)', status: 'pending', substitute: '', comment: '' },
+      { id: 'ap3', kind: 'Track Switch', title: 'Meenakshi Iyer (BG-FLU-4418)', detail: 'Fluent Reader → Memory Track upgrade request', status: 'pending', substitute: '', comment: '' },
+      { id: 'ap4', kind: 'Direct Exam', title: 'Rohan Deshpande (External)', detail: 'Already memorized BG — Requests Pre-Final & Final exam', status: 'pending', substitute: '', comment: '' }
+    ],
+    fulfillmentTab: 'id',
+    fulfillmentList: [
+      { id: 'f1', name: 'Deshmukh Sahasra', bgId: 'SGS-BG-04821', idStatus: 'Received', dressStatus: 'Pending', selected: false },
+      { id: 'f2', name: 'Menon Diya', bgId: 'SGS-BG-04852', idStatus: 'Pending', dressStatus: 'Pending', selected: false },
+      { id: 'f3', name: 'Verma Aditya', bgId: 'SGS-BG-04864', idStatus: 'Received', dressStatus: 'Received', selected: false }
+    ],
+    activeBatchesByScripture: {
+      BG: [
+        {
+          id: 'bg_b1', scripture: 'BG', slot: '5:00 AM – 6:00 AM', label: 'BG Memory • May 2026 A', teacher: 'Smt. Lakshmi Narayanan', count: 22, regular: 18, irregular: 3, dropout: 1,
+          students: [
+            { id: 'BG-1042', name: 'Kulkarni Aarav', status: 'Regular', attPct: 96, presentToday: true, wk: 'AA', rev: 'AA', pre: 'AB', fin: 'Upcoming' },
+            { id: 'BG-1051', name: 'Patel Ishaan', status: 'Regular', attPct: 92, presentToday: true, wk: 'AB', rev: 'BA', pre: 'AA', fin: 'Upcoming' },
+            { id: 'BG-1068', name: 'Reddy Anvika', status: 'Irregular', attPct: 68, presentToday: false, wk: 'BC', rev: 'Missed', pre: '—', fin: '—' },
+            { id: 'BG-1074', name: 'Joshi Tanvi', status: 'Regular', attPct: 100, presentToday: true, wk: 'AA', rev: 'AA', pre: 'AA', fin: 'AA' },
+            { id: 'BG-1089', name: 'Rao Karthik', status: 'Dropout', attPct: 32, presentToday: false, wk: 'CC', rev: '—', pre: '—', fin: '—' }
+          ]
+        },
+        {
+          id: 'bg_b2', scripture: 'BG', slot: '7:00 PM – 8:00 PM', label: 'BG Memory • Dec 2026 C', teacher: 'Smt. Lakshmi Narayanan, Sri Harish Bhat', count: 18, regular: 16, irregular: 2, dropout: 0,
+          students: [
+            { id: 'BG-1102', name: 'Nair Devika', status: 'Regular', attPct: 94, presentToday: true, wk: 'AA', rev: 'AB', pre: 'AA', fin: 'Upcoming' },
+            { id: 'BG-1119', name: 'Rao Pranav', status: 'Irregular', attPct: 74, presentToday: true, wk: 'BB', rev: 'Missed', pre: '—', fin: '—' }
+          ]
+        },
+        {
+          id: 'bg_b3', scripture: 'BG', slot: '3:00 PM – 4:00 PM', label: 'BG Fluent • Dec 2026 B', teacher: 'Smt. Vidya Shankar', count: 26, regular: 23, irregular: 2, dropout: 1,
+          students: [{ id: 'BG-FLU-4418', name: 'Iyer Meenakshi', status: 'Regular', attPct: 95, presentToday: true, wk: 'AA', rev: '—', pre: '—', fin: '—' }]
+        }
+      ],
+      LS: [{
+        id: 'ls_b1', scripture: 'LS', slot: '8:30 PM – 9:15 PM', label: 'LS Batch • Dec 2026', teacher: 'Smt. Gayatri Murthy', count: 19, regular: 17, irregular: 2, dropout: 0,
+        students: [
+          { id: 'LS-0315', name: 'Narayanan Lakshmi', status: 'Regular', attPct: 98, presentToday: true, wk: 'AA', rev: 'AA', pre: 'Upcoming', fin: '—' },
+          { id: 'LS-0322', name: 'Desai Priya', status: 'Regular', attPct: 90, presentToday: true, wk: 'AB', rev: 'AB', pre: 'Upcoming', fin: '—' }
+        ]
+      }],
+      VS: [{
+        id: 'vs_b1', scripture: 'VS', slot: '6:30 AM – 7:15 AM', label: 'VS Batch • May 2026', teacher: 'Sri Venkat Subbaiah', count: 15, regular: 13, irregular: 1, dropout: 1,
+        students: [{ id: 'VS-0204', name: 'Sharma Aditya', status: 'Regular', attPct: 93, presentToday: true, wk: 'AA', rev: 'BA', pre: 'AA', fin: 'Upcoming' }]
+      }]
+    },
+    leaves: [
+      { dates: 'Nov 18, 2026', slot: '5:00 AM – 6:00 AM', status: 'Approved • Substitute: Smt. Vidya Shankar' },
+      { dates: 'Oct 02–04, 2026', slot: 'All Batches', status: 'Declined • Comment: No other teacher available during Dasara' }
+    ]
+  };
+}
+initState();
+
+const PAST_EVENTS = [
+  { img: ASSETS.event1, venue: 'Port Indoor Stadium, Visakhapatnam', date: 'Nov 2025', title: 'Sampoorna Bhagavad Gita Parayana' },
+  { img: ASSETS.event2, venue: 'Nada Mantapa, Avadhoota Datta Peetham, Mysuru', date: 'Dec 2024', title: 'Gita Jayanti Sampoorna Parayana' },
+  { img: ASSETS.event3, venue: 'CUTX, Allen, TX, USA', date: 'Jul 2025', title: 'Sampoorna Bhagavad Gita Parayana' },
+  { img: ASSETS.event4, venue: 'CUTX, Allen, TX, USA (Guinness Record)', date: 'Aug 2022', title: 'Gita Sahasragala World Record' }
+];
+
+const GALLERY_STUDENTS = [
+  { name: 'Deshmukh Sahasra', age: 9, ageGroup: '4–15', gender: 'Female', year: '2025', batch: '2025 B2', country: 'India', location: 'Karnataka', scriptures: ['BG', 'LS'], bgId: 'SGS-BG-04821', initials: 'DS', hue: 'from-rose-400 to-orange-400', bundled: true },
+  { name: 'Kulkarni Aarav', age: 6, ageGroup: '4–15', gender: 'Male', year: '2026', batch: '2026 B1', country: 'India', location: 'Telangana', scriptures: ['BG'], bgId: 'SGS-BG-05102', initials: 'KA', hue: 'from-blue-400 to-indigo-500', bundled: true },
+  { name: 'Subramanian Meera', age: 18, ageGroup: '16–20', gender: 'Female', year: '2024', batch: '2024 B1', country: 'USA', location: 'Texas', scriptures: ['BG', 'VS', 'SR'], bgId: 'SGS-BG-03810', initials: 'SM', hue: 'from-amber-400 to-pink-400', bundled: true },
+  { name: 'Narayanan Lakshmi', age: 42, ageGroup: '31–60', gender: 'Female', year: '2018', batch: '2018 B1', country: 'India', location: 'Karnataka', scriptures: ['BG', 'LS'], bgId: 'SGS-BG-01109', initials: 'NL', hue: 'from-emerald-400 to-teal-500', bundled: true },
+  { name: 'Sharma Vedant', age: 4, ageGroup: '4–15', gender: 'Male', year: '2025', batch: '2025 B1', country: 'UAE (Dubai)', location: 'Dubai', scriptures: ['BG'], bgId: 'SGS-BG-04411', initials: 'SV', hue: 'from-violet-400 to-purple-500', bundled: true },
+  { name: 'Rao Saraswathi', age: 85, ageGroup: '76–max', gender: 'Female', year: '2022', batch: '2022 B2', country: 'India', location: 'Andhra Pradesh', scriptures: ['BG', 'VS'], bgId: 'SGS-BG-02719', initials: 'RS', hue: 'from-orange-400 to-amber-500', bundled: true },
+  { name: 'Iyer Pradeep', age: 23, ageGroup: '21–25', gender: 'Male', year: '2023', batch: '2023 B1', country: 'India', location: 'Tamil Nadu', scriptures: ['BG', 'SR'], bgId: 'SGS-BG-03204', initials: 'IP', hue: 'from-cyan-400 to-blue-500', bundled: false },
+  { name: 'Bhat Kavitha', age: 28, ageGroup: '26–30', gender: 'Female', year: '2021', batch: '2021 B2', country: 'USA', location: 'California', scriptures: ['BG', 'LS', 'VS'], bgId: 'SGS-BG-02188', initials: 'BK', hue: 'from-pink-400 to-rose-500', bundled: false },
+  { name: 'Reddy Venkataramana', age: 68, ageGroup: '61–75', gender: 'Male', year: '2016', batch: '2016 B1', country: 'India', location: 'Telangana', scriptures: ['BG'], bgId: 'SGS-BG-00019', initials: 'RV', hue: 'from-amber-500 to-orange-600', bundled: false },
+  { name: 'Patel Nandini', age: 12, ageGroup: '4–15', gender: 'Female', year: '2026', batch: '2026 B1', country: 'UK', location: 'London', scriptures: ['BG', 'LS'], bgId: 'SGS-BG-05190', initials: 'PN', hue: 'from-fuchsia-400 to-pink-500', bundled: false }
+];
+
+const GALLERY_FILTERS = {
+  all: { label: 'All', options: ['All'] },
+  year: { label: 'Year', options: ['All', '2026', '2025', '2024', '2022', '2016'] },
+  batch: { label: 'Batch', options: ['All', '2026 B1', '2025 B2', '2025 B1', '2024 B1', '2016 B1'] },
+  ageGroup: { label: 'Age Group', options: ['All', '4–15', '16–20', '21–25', '26–30', '31–60', '61–75', '76–max'] },
+  gender: { label: 'Gender', options: ['All', 'Female', 'Male'] },
+  location: { label: 'India State', options: ['All', 'Karnataka', 'Telangana', 'Andhra Pradesh', 'Tamil Nadu'] },
+  country: { label: 'Country', options: ['All', 'India', 'USA', 'UAE (Dubai)', 'UK'] }
+};
+
+function getRoleObj() { return ROLES.find(r => r.id === state.role); }
+
+function gradeBadge(code) {
+  if (!code || code === '—' || code === 'Upcoming') return `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-bold">${code || '—'}</span>`;
+  if (code === 'Missed') return `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Missed</span>`;
+  const color = code === 'AA' ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+    : code.includes('C') ? 'bg-amber-100 text-amber-800 border-amber-200'
+    : 'bg-blue-100 text-blue-800 border-blue-200';
+  return `<span class="px-2 py-0.5 rounded-lg border ${color} text-[11px] font-extrabold tracking-wide">${code}</span>`;
+}
+function statusPill(st) {
+  if (st === 'Regular') return `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Regular</span>`;
+  if (st === 'Irregular') return `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Irregular</span>`;
+  return `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Dropout</span>`;
+}
+function showToast(msg, tone = 'emerald') {
+  const el = document.getElementById('phone-toast');
+  const styles = tone === 'amber' ? 'bg-amber-600 text-white' : tone === 'blue' ? 'bg-blue-700 text-white' : 'bg-emerald-600 text-white';
+  el.innerHTML = `<div class="${styles} px-3.5 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 border border-white/25"><span>✓</span><span class="leading-snug">${msg}</span></div>`;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+}
+function showModal(html) {
+  const m = document.getElementById('phone-modal');
+  m.innerHTML = `<div class="bg-white/95 backdrop-blur-md rounded-3xl w-full max-h-[84%] overflow-y-auto p-4 shadow-2xl animate-pop text-slate-800 border border-blue-100 relative">${html}</div>`;
+  m.classList.remove('hidden');
+  m.onclick = (e) => { if (e.target === m) closeModal(); };
+}
+function closeModal() { document.getElementById('phone-modal').classList.add('hidden'); }
+function openImageLightbox(src, caption) {
+  const m = document.getElementById('phone-modal');
+  m.innerHTML = `<div class="w-full max-h-[90%] flex flex-col items-center gap-2 animate-pop" onclick="event.stopPropagation()">
+    <div class="w-full flex justify-between items-center text-white px-1">
+      <span class="text-xs font-bold truncate pr-2">${caption}</span>
+      <button onclick="closeModal()" class="w-7 h-7 rounded-full bg-white/20 text-white font-bold text-sm flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+    <div class="bg-black/40 rounded-2xl overflow-hidden border border-white/20 max-h-[76vh] overflow-y-auto w-full">
+      <img src="${src}" alt="${caption}" class="w-full h-auto object-contain" />
+    </div>
+  </div>`;
+  m.classList.remove('hidden');
+  m.onclick = () => closeModal();
+}
+
+function setRole(roleId) {
+  state.role = roleId;
+  state.tab = getRoleObj().defaultTab;
+  state.subscreen = null;
+  state.prevSubscreen = null;
+  state.subParam = null;
+  render();
+}
+function setTab(tab) { state.tab = tab; state.subscreen = null; state.prevSubscreen = null; state.subParam = null; render(); }
+function openSub(sub, param = null, fromSub = null) {
+  state.prevSubscreen = fromSub;
+  state.subscreen = sub;
+  state.subParam = param;
+  if (sub === 'donor_ledger') {
+    if (state.role === 'admin') state.adminUnreadDonations = 0;
+    if (state.role === 'super_admin') state.superAdminUnreadDonations = 0;
+  }
+  if (sub === 'notifications') state.notifications.forEach(n => n.unread = false);
+  render();
+  document.getElementById('app-body').scrollTop = 0;
+}
+function goBack() {
+  if (state.prevSubscreen) {
+    state.subscreen = state.prevSubscreen;
+    state.prevSubscreen = null;
+    state.subParam = null;
+  } else {
+    state.subscreen = null;
+    state.subParam = null;
+  }
+  render();
+  document.getElementById('app-body').scrollTop = 0;
+}
+function resetDemoState() {
+  const r = state.role;
+  initState();
+  state.role = r;
+  state.tab = getRoleObj().defaultTab;
+  render();
+  showToast('Demo state reset cleanly', 'blue');
+}
+function simulateBroadcastEvent(customVenue = 'Kanteerava Indoor Stadium, Bengaluru', customDate = '15 Aug 2027 • 7:00 AM IST') {
+  state.events.unshift({ id: 'ev_' + Date.now(), title: 'Sampoorna BG Parayana Announcement', venue: customVenue, date: customDate, memoryCount: 0, fluentCount: 0, rsvpByRole: {} });
+  state.notifications.unshift({ id: Date.now(), title: 'New Upcoming BG Parayana!', body: `${customVenue} • ${customDate}. Tap to register interest.`, time: 'Just now', deepLink: 'bg_hub', unread: true, tag: 'Event' });
+  render();
+  const pb = document.getElementById('push-banner');
+  pb.innerHTML = `<button onclick="document.getElementById('push-banner').classList.add('hidden'); state.tab='home'; openSub('bg_hub');" class="w-full text-left bg-blue-950/95 text-white p-3 rounded-2xl shadow-xl border border-amber-300/60 flex items-start gap-2.5 cursor-pointer">
+    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-sm shrink-0">🔔</div>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-amber-300">Upcoming BG Parayana Announced</span><span class="text-[11px] text-blue-200">now</span></div>
+      <p class="text-xs text-white truncate">${customVenue} (${customDate})</p>
+      <p class="text-[11px] text-sky-200 mt-0.5">Tap to open inside Srimad Bhagavad Gita →</p>
+    </div>
+  </button>`;
+  pb.classList.remove('hidden');
+  clearTimeout(window._pushTimer);
+  window._pushTimer = setTimeout(() => pb.classList.add('hidden'), 5000);
+}
+
+// ---------- RENDER ----------
+function render() {
+  const screen = document.getElementById('phone-screen');
+  const sb = document.getElementById('status-bar');
+  const isKrishnaPath = state.subscreen === 'memory_path';
+  screen.classList.toggle('krishna-path-bg', isKrishnaPath);
+  screen.classList.toggle('krishna-bg', !isKrishnaPath);
+  sb.classList.toggle('text-white', isKrishnaPath);
+  sb.classList.toggle('text-slate-800', !isKrishnaPath);
+
+  renderRoleBar();
+  renderTopBar();
+  renderBody();
+  renderBottomNav();
+  renderContextPanel();
+}
+
+function toggleMobileBar() {
+  const strip = document.getElementById('mobile-role-strip');
+  const btn = document.getElementById('mobile-role-show-btn');
+  const hidden = strip.classList.toggle('hidden');
+  btn.classList.toggle('hidden', !hidden);
+}
+function renderRoleBar() {
+  document.getElementById('role-bar').innerHTML = ROLES.map(r => `
+    <button onclick="setRole('${r.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+      r.id === state.role ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]'
+    }">${r.label}</button>
+  `).join('');
+  const mbar = document.getElementById('mobile-role-bar');
+  if (mbar) {
+    mbar.innerHTML = ROLES.map(r => `
+      <button onclick="setRole('${r.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap transition cursor-pointer ${
+        r.id === state.role ? 'bg-amber-400 text-blue-950 shadow-sm' : 'bg-white/15 text-blue-100'
+      }">${r.label}</button>
+    `).join('');
+  }
+}
+
+function renderTopBar() {
+  const bar = document.getElementById('app-topbar');
+  const r = getRoleObj();
+  const unreadNotifs = state.notifications.filter(n => n.unread).length;
+  const isKrishnaPath = state.subscreen === 'memory_path';
+
+  if (state.subscreen) {
+    const titles = {
+      intro: 'About SGS BG',
+      past_events: 'Major Past Events',
+      bg_hub: 'Srimad Bhagavad Gita',
+      memory_path: 'Learning Journey',
+      fluent_path: 'Fluent Reader Path',
+      scripture_hub: state.subParam === 'ls' ? 'Sri Lalitha Sahasranama' : state.subParam === 'vs' ? 'Sri Vishnu Sahasranama' : 'Shatasloki Ramayana',
+      sgs_gift: 'SGS GIFT Donations',
+      contact: 'Contact Coordinators',
+      feedback: 'Send Feedback',
+      notifications: 'Notifications',
+      batch_detail: state.role === 'super_admin' ? 'Batch Roster (View Only)' : 'Batch Management',
+      donor_ledger: 'SGS GIFT Payments & Subscribers',
+      approvals: 'Approval Queue',
+      fulfillment: 'ID & Dress Fulfillment',
+      event_announce: 'Announce Parayana Event',
+      scripture_insights: `${SCRIPTURE_STATS[state.subParam || 'BG'].title} Insights`,
+      exam_schedule: 'My Exam Schedule & Grades'
+    };
+    bar.innerHTML = `
+      <button onclick="goBack()" class="w-9 h-9 rounded-2xl ${isKrishnaPath ? 'bg-white/20 text-white border border-white/40' : 'glass text-blue-900'} flex items-center justify-center hover:opacity-90 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="flex-1 text-center font-extrabold text-sm ${isKrishnaPath ? 'text-white drop-shadow' : 'text-slate-900'} truncate">${titles[state.subscreen] || 'Details'}</div>
+      <div class="w-9"></div>`;
+    return;
+  }
+
+  bar.innerHTML = `
+    <div class="min-w-0">
+      <div class="text-[11px] font-bold text-blue-900/80 tracking-wide">Jaya Guru Datta 🙏</div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-base font-extrabold text-slate-900 truncate">${r.name}</span>
+        ${r.id === 'super_admin'
+          ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white shadow-xs">View Only</span>`
+          : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-blue-900 border border-white shadow-xs">${r.label}</span>`}
+      </div>
+    </div>
+    <button onclick="openSub('notifications')" class="relative w-10 h-10 rounded-2xl glass flex items-center justify-center text-blue-900 hover:bg-white cursor-pointer" aria-label="Notifications">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      ${unreadNotifs > 0 ? `<span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-extrabold flex items-center justify-center shadow">${unreadNotifs}</span>` : ''}
+    </button>`;
+}
+
+function renderBottomNav() {
+  const nav = document.getElementById('bottom-nav');
+  const isGuest = getRoleObj().tabs === 3;
+  const icon = (name, active) => {
+    const sw = active ? 2.4 : 1.9;
+    if (name === 'home') return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>`;
+    if (name === 'dashboard') return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h5v7H4V5zm10-1h5a1 1 0 011 1v4h-6V4zM4 15h6v5H5a1 1 0 01-1-1v-4zm10-2h6v6a1 1 0 01-1 1h-5v-7z"/></svg>`;
+    if (name === 'gallery') return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.6-4.6a2 2 0 012.8 0L16 16m-2-2l1.6-1.6a2 2 0 012.8 0L20 14M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`;
+    return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${sw}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM5 20a7 7 0 0114 0"/></svg>`;
+  };
+  if (isGuest) {
+    nav.innerHTML = `<div class="grid grid-cols-3 items-end">
+      <button onclick="setTab('home')" class="flex flex-col items-center gap-0.5 cursor-pointer ${state.tab==='home' && !state.subscreen ? 'text-blue-700 font-extrabold' : 'text-slate-500'}">${icon('home', state.tab==='home')}<span class="text-xs">Home</span></button>
+      <button onclick="setTab('gallery')" class="flex flex-col items-center -mt-6 cursor-pointer group">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 text-white shadow-lg shadow-blue-500/40 border-4 border-white flex items-center justify-center transition ${state.tab==='gallery' ? 'scale-105 ring-2 ring-amber-300' : 'group-hover:scale-105'}">${icon('gallery', true)}</div>
+        <span class="text-xs mt-0.5 font-extrabold ${state.tab==='gallery' ? 'text-blue-700' : 'text-slate-700'}">Gallery</span>
+      </button>
+      <button onclick="setTab('profile')" class="flex flex-col items-center gap-0.5 cursor-pointer ${state.tab==='profile' && !state.subscreen ? 'text-blue-700 font-extrabold' : 'text-slate-500'}">${icon('profile', state.tab==='profile')}<span class="text-xs">Profile</span></button>
+    </div>`;
+  } else {
+    const items = [{ id: 'home', label: 'Home' }, { id: 'dashboard', label: 'Dashboard', highlight: true }, { id: 'gallery', label: 'Gallery' }, { id: 'profile', label: 'Profile' }];
+    nav.innerHTML = `<div class="grid grid-cols-4 items-end gap-1">
+      ${items.map(it => {
+        const active = state.tab === it.id && !state.subscreen;
+        if (it.highlight) {
+          return `<button onclick="setTab('${it.id}')" class="flex flex-col items-center -mt-3 cursor-pointer">
+            <div class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/35 border-2 border-white flex items-center justify-center ${active ? 'ring-2 ring-amber-300' : 'opacity-90'}">${icon('dashboard', true)}</div>
+            <span class="text-xs mt-0.5 font-extrabold ${active ? 'text-blue-800' : 'text-slate-700'}">${it.label}</span>
+          </button>`;
+        }
+        return `<button onclick="setTab('${it.id}')" class="flex flex-col items-center gap-0.5 py-1 cursor-pointer ${active ? 'text-blue-700 font-extrabold' : 'text-slate-500'}">${icon(it.id, active)}<span class="text-xs">${it.label}</span></button>`;
+      }).join('')}
+    </div>`;
+  }
+}
+
+function renderBody() {
+  const body = document.getElementById('app-body');
+  if (state.subscreen) {
+    const map = {
+      intro: renderIntroScreen,
+      past_events: renderPastEventsScreen,
+      bg_hub: renderBGHubScreen,
+      memory_path: renderMemoryPathScreen,
+      fluent_path: renderFluentPathScreen,
+      scripture_hub: renderScriptureHubScreen,
+      sgs_gift: renderGiftScreen,
+      contact: renderContactScreen,
+      feedback: renderFeedbackScreen,
+      notifications: renderNotificationsScreen,
+      batch_detail: renderBatchDetailScreen,
+      donor_ledger: renderDonorLedgerScreen,
+      approvals: renderApprovalsScreen,
+      fulfillment: renderFulfillmentScreen,
+      event_announce: renderEventAnnounceScreen,
+      scripture_insights: renderScriptureInsightsScreen,
+      exam_schedule: renderStudentExamScheduleScreen
+    };
+    body.innerHTML = (map[state.subscreen] || renderHomeTab)();
+    return;
+  }
+  if (state.tab === 'home') body.innerHTML = renderHomeTab();
+  else if (state.tab === 'dashboard') body.innerHTML = renderDashboardTab();
+  else if (state.tab === 'gallery') body.innerHTML = renderGalleryTab();
+  else body.innerHTML = renderProfileTab();
+}
+
+// ---------- TAB 1: HOME (EXACT 4-ROW ORDER + VEENA STORE + GLOSSY STICKER DEITIES) ----------
+function renderHomeTab() {
+  const showTeacherCTA = state.role === 'certified' && state.certifiedGrade === 'distinction';
+  const donorBadge = state.role === 'admin' ? state.adminUnreadDonations : state.role === 'super_admin' ? state.superAdminUnreadDonations : 0;
+
+  const scriptureTiles = [{ key: 'bg', name: 'Srimad Bhagavad Gita', img: ASSETS.krishna, fn: `openSub('bg_hub')` }];
+  if (state.scriptures.ls) scriptureTiles.push({ key: 'ls', name: 'Sri Lalitha Sahasranama', img: ASSETS.lalitha, fn: `openSub('scripture_hub','ls')` });
+  if (state.scriptures.vs) scriptureTiles.push({ key: 'vs', name: 'Sri Vishnu Sahasranama', img: ASSETS.vishnu, fn: `openSub('scripture_hub','vs')` });
+  if (state.scriptures.sr) scriptureTiles.push({ key: 'sr', name: 'Shatasloki Ramayana', img: ASSETS.rama, fn: `openSub('scripture_hub','sr')` });
+
+  return `
+    <!-- ROW 1: SGS BG Introduction & Major Past Events -->
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="openSub('intro')" class="glass-gold rounded-3xl p-3.5 text-left hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between min-h-[106px]">
+        <div class="flex items-center justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-lg shadow-sm">📜</div>
+          <span class="text-lg">🪷</span>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-slate-900 leading-tight">SGS BG Introduction</div>
+          <div class="text-[11px] text-amber-900/85 mt-0.5">Journey &amp; Storybook</div>
+        </div>
+      </button>
+      <button onclick="openSub('past_events')" class="glass rounded-3xl p-3.5 text-left hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between min-h-[106px]">
+        <div class="flex items-center justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center text-lg shadow-sm">🎉</div>
+          <span class="text-lg">🪔</span>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-slate-900 leading-tight">Major Past Events</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">4 Global Parayanas</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- ROW 2: SGS GIFT & Raga Ragini Store (With Glossy Veena & Books Artwork!) -->
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="openSub('sgs_gift')" class="glass rounded-3xl p-3.5 text-left relative hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between min-h-[104px]">
+        ${donorBadge > 0 ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold shadow">${donorBadge} new</span>` : ''}
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-400 text-white flex items-center justify-center text-xl shadow-sm">💛</div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-slate-900">SGS GIFT</div>
+          <div class="text-[11px] text-slate-600">PayPal Donations</div>
+        </div>
+      </button>
+      <button onclick="openStoreModal()" class="glass rounded-3xl p-3 text-left hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between min-h-[104px]">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-white shadow-sm bg-sky-50">
+          <img src="${ASSETS.veenaStore}" alt="Raga Ragini Store" class="w-full h-full object-cover" />
+        </div>
+        <div class="mt-1.5">
+          <div class="text-xs font-extrabold text-slate-900 leading-tight">Raga Ragini Store</div>
+          <div class="text-[11px] text-slate-600">Books, Audio &amp; Dress</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- ROW 3 & 4: Separate Sacred Scriptures Category (Glossy Sticker Deity Icons) -->
+    <div class="pt-1 space-y-2.5">
+      <div class="flex items-center gap-2 px-1">
+        <div class="h-px flex-1 bg-white/75"></div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-950/85">Sacred Scriptures</span>
+        <div class="h-px flex-1 bg-white/75"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5">
+        ${scriptureTiles.map(sc => `
+          <button onclick="${sc.fn}" class="flex flex-col items-center gap-2 group cursor-pointer focus:outline-none">
+            <div class="sticker-frame w-full aspect-square rounded-[28px] overflow-hidden p-1.5 transition transform group-hover:scale-[1.03] group-active:scale-[0.98]">
+              <img src="${sc.img}" alt="${sc.name}" class="w-full h-full object-cover rounded-[22px]" />
+            </div>
+            <span class="text-xs font-extrabold text-slate-900 text-center leading-tight px-1 drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]">${sc.name}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    ${showTeacherCTA ? `
+      <button onclick="showToast('Teacher application sent to Admin for approval!')" class="w-full rounded-3xl p-3.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white glossy-gold-btn flex items-center justify-between gap-3 text-left cursor-pointer hover:opacity-95">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center text-xl">🌟</span>
+          <div>
+            <div class="text-sm font-extrabold">Join as a BG Teacher</div>
+            <div class="text-xs text-amber-50">Unlocked for BG Distinction graduates</div>
+          </div>
+        </div>
+        <span class="text-xs font-extrabold bg-white/25 px-3 py-1 rounded-full">Apply</span>
+      </button>
+    ` : ''}
+
+    <!-- Footer: Mysuru, India -->
+    <div class="glass rounded-3xl p-4 text-center space-y-2.5">
+      <div>
+        <div class="text-xs font-extrabold text-blue-950">Avadhoota Datta Peetham • Mysuru, India</div>
+        <div class="text-xs text-slate-600">SGS Gita International Foundation Trust (SGS GIFT)</div>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="openSub('contact')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-sky-500 text-white text-xs font-extrabold glossy-btn cursor-pointer">📞 Contact Us</button>
+        <button onclick="openSub('feedback')" class="px-4 py-1.5 rounded-full bg-white text-blue-900 border border-blue-200 text-xs font-extrabold cursor-pointer hover:bg-blue-50">💬 Feedback</button>
+      </div>
+    </div>
+  `;
+}
+
+function openStoreModal() {
+  showModal(`
+    <div class="space-y-3 text-center">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Raga Ragini Store</h3>
+        <button onclick="closeModal()" class="text-slate-400 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <img src="${ASSETS.veenaStore}" class="w-28 h-28 mx-auto rounded-3xl object-cover border-2 border-blue-100 shadow-md" />
+      <p class="text-xs text-slate-600 leading-relaxed">Purchase Srimad Bhagavad Gita books, audio/video chants, and official exam attire on the external Raga Ragini Store website.</p>
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 text-left">
+        <strong>Dress Code Reminder:</strong> Memory Readers and Fluent Readers have different designated attire for exams &amp; Mahayajna events.
+      </div>
+      <button onclick="closeModal(); showToast('Opening Raga Ragini Store in browser...', 'blue')" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-xs glossy-gold-btn cursor-pointer">Explore Store ↗</button>
+    </div>
+  `);
+}
+
+// ---------- SUB-SCREEN: ABOUT SGS BG (#4 JOURNEY TIMELINE + #2 PAGINATED STORYBOOK) ----------
+function renderIntroScreen() {
+  const isJourney = state.introMode === 'journey';
+  const pg = INTRO_PAGES[state.introPage];
+
+  return `
+    <!-- Mode Switcher: Winding Journey (#4) vs Paginated Storybook (#2) -->
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/85 border border-white text-xs font-extrabold">
+      <button onclick="state.introMode='journey'; render();" class="py-2 rounded-xl transition cursor-pointer ${isJourney ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm' : 'text-slate-600'}">🗺️ Our Journey</button>
+      <button onclick="state.introMode='story'; render();" class="py-2 rounded-xl transition cursor-pointer ${!isJourney ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm' : 'text-slate-600'}">📖 Read Storybook</button>
+    </div>
+
+    ${isJourney ? `
+      <!-- #4 Authentic Winding Milestone Journey -->
+      <div class="space-y-1">
+        <div class="text-center pb-1">
+          <div class="text-xs font-extrabold text-blue-950">Tap any milestone to read its full story ✨</div>
+        </div>
+
+        ${INTRO_PAGES.map((m, idx) => {
+          const isEven = idx % 2 === 0;
+          return `
+            <button onclick="state.introPage=${idx}; state.introMode='story'; render();" class="w-full text-left rounded-3xl p-3.5 border-2 ${m.tone} shadow-sm hover:scale-[1.01] transition cursor-pointer relative">
+              <span class="inline-block px-2.5 py-0.5 rounded-full ${m.pill} text-white text-[11px] font-extrabold shadow-xs mb-1.5">${m.date}</span>
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold text-slate-900 leading-tight">${m.badge}</div>
+                  <div class="text-xs text-slate-700 font-semibold mt-0.5">${m.short}</div>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-white/90 border border-white shadow-xs flex items-center justify-center text-2xl shrink-0">${m.icon}</div>
+              </div>
+              ${m.hasPhotos ? `<div class="mt-2 inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-800 bg-white/80 px-2.5 py-0.5 rounded-full">📸 Includes Guinness &amp; PM Modi Letter →</div>` : ''}
+            </button>
+            ${idx < INTRO_PAGES.length - 1 ? `
+              <div class="flex justify-center py-0.5">
+                <div class="flex items-center gap-2 text-xs text-blue-900/70 font-bold">
+                  <span>${isEven ? '⤵' : '⤶'}</span>
+                  <span>✦</span>
+                </div>
+              </div>
+            ` : ''}
+          `;
+        }).join('')}
+
+        <div class="glass-gold rounded-2xl py-2.5 text-center text-sm font-extrabold text-amber-950 mt-2">
+          🪷 Jaya Guru Datta! 🪔
+        </div>
+      </div>
+    ` : `
+      <!-- #2 Paginated Storybook Card Deck -->
+      <div class="glass-gold rounded-3xl p-4 space-y-3.5 relative overflow-hidden">
+        <!-- Pagination Dots -->
+        <div class="flex items-center justify-center gap-1.5">
+          ${INTRO_PAGES.map((_, i) => `
+            <button onclick="state.introPage=${i}; render();" class="h-2 rounded-full transition cursor-pointer ${i===state.introPage ? 'w-7 bg-orange-500' : 'w-2 bg-amber-300'}"></button>
+          `).join('')}
+        </div>
+
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full ${pg.pill} text-white text-[11px] font-extrabold mb-1">${pg.date} • Page ${state.introPage + 1} of ${INTRO_PAGES.length}</span>
+            <h2 class="text-base font-extrabold text-slate-900 leading-snug">${pg.heading}</h2>
+          </div>
+          <span class="text-2xl shrink-0">🦚</span>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed font-medium">
+          ${pg.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        ${pg.hasPhotos ? `
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="openImageLightbox(ASSETS.guinness, 'Pujya Sri Swamiji receiving Guinness World Records Certificate (13 Aug 2022)')" class="rounded-2xl overflow-hidden border-2 border-white bg-white shadow-md text-left cursor-pointer group">
+              <img src="${ASSETS.guinness}" alt="Guinness World Record" class="w-full h-28 object-cover group-hover:scale-105 transition" />
+              <div class="p-1.5 text-[11px] font-extrabold text-slate-800">🏆 Guinness Record</div>
+            </button>
+            <button onclick="openImageLightbox(ASSETS.pmLetter, 'Appreciation Letter from Hon. Prime Minister Shri Narendra Modi (11 Aug 2022)')" class="rounded-2xl overflow-hidden border-2 border-white bg-white shadow-md text-left cursor-pointer group">
+              <img src="${ASSETS.pmLetter}" alt="PM Appreciation Letter" class="w-full h-28 object-cover object-top group-hover:scale-105 transition" />
+              <div class="p-1.5 text-[11px] font-extrabold text-slate-800">🇮🇳 PM Modi Letter</div>
+            </button>
+          </div>
+        ` : `
+          <div class="flex items-center justify-between pt-1 text-xl opacity-80">
+            <span>🪔</span><span>🪷</span>
+          </div>
+        `}
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button onclick="state.introPage=Math.max(0, state.introPage-1); render();" class="px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer ${state.introPage===0 ? 'bg-white/50 text-slate-400' : 'bg-white text-slate-800 border border-amber-200'}">← Back</button>
+          ${state.introPage < INTRO_PAGES.length - 1 ? `
+            <button onclick="state.introPage++; render();" class="px-5 py-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-extrabold glossy-gold-btn cursor-pointer">Continue →</button>
+          ` : `
+            <button onclick="state.introMode='journey'; render();" class="px-5 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">View Journey 🗺️</button>
+          `}
+        </div>
+      </div>
+    `}
+  `;
+}
+
+// ---------- SUB-SCREEN: MAJOR PAST EVENTS ----------
+function renderPastEventsScreen() {
+  const ev = PAST_EVENTS[state.eventSlide];
+  return `
+    <div class="space-y-3">
+      <div class="glass rounded-3xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-blue-800">${ev.date}</div>
+            <div class="text-sm font-extrabold text-slate-900 truncate">${ev.venue}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 shrink-0">${state.eventSlide + 1} / ${PAST_EVENTS.length}</span>
+        </div>
+        <button onclick="openImageLightbox(PAST_EVENTS[${state.eventSlide}].img, '${ev.venue} • ${ev.date}')" class="w-full rounded-2xl overflow-hidden border-2 border-white shadow-md block relative cursor-pointer">
+          <img src="${ev.img}" alt="${ev.venue}" class="w-full aspect-[3/4] object-cover" />
+          <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-bold">🔍 Tap to Zoom</span>
+        </button>
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="state.eventSlide=(state.eventSlide+PAST_EVENTS.length-1)%PAST_EVENTS.length; render();" class="px-3.5 py-2 rounded-2xl bg-white border border-blue-200 text-xs font-extrabold text-blue-900 cursor-pointer">← Prev</button>
+          <div class="flex items-center gap-1.5">
+            ${PAST_EVENTS.map((_, i) => `<button onclick="state.eventSlide=${i}; render();" class="h-2 rounded-full transition cursor-pointer ${i===state.eventSlide ? 'w-6 bg-blue-600' : 'w-2 bg-blue-300'}"></button>`).join('')}
+          </div>
+          <button onclick="state.eventSlide=(state.eventSlide+1)%PAST_EVENTS.length; render();" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">Next →</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        ${PAST_EVENTS.map((p, i) => `
+          <button onclick="state.eventSlide=${i}; render();" class="rounded-2xl overflow-hidden border-2 transition cursor-pointer ${i===state.eventSlide ? 'border-amber-400 scale-[1.04] shadow' : 'border-white opacity-75'}">
+            <img src="${p.img}" class="w-full h-16 object-cover" />
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ---------- SUB-SCREEN: SRIMAD BHAGAVAD GITA HUB (#6 DUAL CHOOSER + #8 ILLUSTRATED MEANINGS) ----------
+function renderBGHubScreen() {
+  const isAlreadyMemorized = state.role === 'certified' || state.role === 'teacher';
+  const rsvpCat = isAlreadyMemorized ? 'Memory Category' : 'Fluent Reader Category';
+  const faqs = [
+    { q: 'When does the next batch start?', a: 'Two batches run every year (May/June & Dec/Jan). Next registrations open in April/May.', cta: 'Apply / Join Waitlist', fn: 'openApplyModal()' },
+    { q: 'I am discontinued, want to join the upcoming class.', a: 'Returning students are warmly welcomed! Apply below and Admin will assign a suitable batch.', cta: 'Re-join Upcoming Batch', fn: 'openApplyModal()' },
+    { q: 'I passed BG in First Class, can I give exam for Distinction?', a: 'Yes! You can apply for a Distinction re-attempt exam directly.', cta: 'Request Distinction Exam', fn: `showToast('Distinction upgrade exam request submitted!')` },
+    { q: 'I learnt BG outside, can I give exam?', a: 'Yes — learners who already memorized all 18 chapters can apply for Pre-Final & Final exams.', cta: 'Apply for Direct Exam', fn: `showToast('Direct Pre-Final & Final exam request sent to Admin!')` },
+    { q: 'I want to change my batch time slot.', a: 'Subject to offline batch vacancy check by Admin.', cta: 'Request Slot Change', fn: `showToast('Time-slot change request sent to Admin!')` },
+    { q: 'I am in Fluent batch, want to switch to Memory batch.', a: 'Submit a track switch request for Admin review & approval.', cta: 'Request Memory Track', fn: `showToast('Memory track switch request sent to Admin!')` },
+    { q: 'I want to change my phone number.', a: 'Verifies via Email OTP and automatically notifies Admin.', cta: 'Verify Email & Update', fn: 'openPhoneChangeModal()' }
+  ];
+
+  return `
+    <!-- 1. #6-Inspired Side-by-Side "Choose Your Journey!" Dual Cards -->
+    <div class="space-y-2.5">
+      <div class="text-center">
+        <div class="text-base font-extrabold text-blue-950">✨ Choose Your Journey!</div>
+        <div class="text-xs font-semibold text-blue-900/80">How do you want to learn Srimad Bhagavad Gita?</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <!-- Left Card: MEMORIZE & RECITE -->
+        <div class="rounded-[26px] p-2.5 bg-gradient-to-b from-sky-100/95 via-white/95 to-blue-50/95 border-2 border-blue-400/80 shadow-md flex flex-col justify-between text-center space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-blue-800 leading-tight pt-0.5">Memorize<br/>&amp; Recite</div>
+          <div class="rounded-2xl overflow-hidden border-2 border-white shadow-sm aspect-square">
+            <img src="${ASSETS.memoryKid}" alt="Memorize and Recite" class="w-full h-full object-cover" />
+          </div>
+          <p class="text-[11px] font-semibold text-slate-700 leading-snug px-0.5">Memorize all 700 shlokas by heart (~1 yr)!</p>
+          <button onclick="openSub('memory_path', null, 'bg_hub')" class="w-full py-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold glossy-gold-btn cursor-pointer hover:scale-[1.02] transition">
+            Know More →
+          </button>
+        </div>
+
+        <!-- Right Card: FLUENT READER -->
+        <div class="rounded-[26px] p-2.5 bg-gradient-to-b from-amber-100/95 via-white/95 to-orange-50/95 border-2 border-amber-400/80 shadow-md flex flex-col justify-between text-center space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-orange-800 leading-tight pt-0.5">Fluent<br/>Reader</div>
+          <div class="rounded-2xl overflow-hidden border-2 border-white shadow-sm aspect-square">
+            <img src="${ASSETS.fluentKid}" alt="Fluent Reader" class="w-full h-full object-cover" />
+          </div>
+          <p class="text-[11px] font-semibold text-slate-700 leading-snug px-0.5">Learn pronunciation &amp; recite fluently with book!</p>
+          <button onclick="openSub('fluent_path', null, 'bg_hub')" class="w-full py-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-extrabold glossy-green-btn cursor-pointer hover:scale-[1.02] transition">
+            Know More →
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Exam Pill (from #5) -->
+      <button onclick="openApplyModal('direct')" class="w-full glass-blue rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-white">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📖</span>
+          <div>
+            <div class="text-xs font-extrabold text-blue-950">Already learnt BG?</div>
+            <div class="text-[11px] font-bold text-blue-800">Give Direct Pre-Final &amp; Final Exam</div>
+          </div>
+        </div>
+        <span class="text-blue-700 font-extrabold text-sm">›</span>
+      </button>
+    </div>
+
+    <!-- 2. Upcoming BG Parayana Events -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950">Upcoming BG Parayana Events</h3>
+        <span class="text-[11px] font-bold text-blue-800">Auto-sorted RSVP</span>
+      </div>
+      ${state.events.map(ev => {
+        const joined = !!ev.rsvpByRole[state.role];
+        return `<div class="glass-gold rounded-3xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-slate-900">${ev.title}</div>
+          <div class="text-xs text-slate-700">📍 ${ev.venue}</div>
+          <div class="text-xs font-bold text-amber-900">🗓️ ${ev.date}</div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] font-bold text-slate-700">👥 ${ev.memoryCount} Memory • ${ev.fluentCount} Fluent</span>
+            <button onclick="toggleEventRsvp('${ev.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition ${
+              joined ? 'bg-emerald-600 text-white' : 'bg-gradient-to-r from-amber-500 to-orange-500 text-white glossy-gold-btn'
+            }">${joined ? `✓ ${ev.rsvpByRole[state.role]}` : 'Show Interest'}</button>
+          </div>
+          ${!joined ? `<div class="text-[11px] text-amber-900">Registers you under <strong>${rsvpCat}</strong></div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- 3. #8-Inspired Illustrated BG Meanings Classes Card -->
+    <div class="glass rounded-3xl overflow-hidden shadow-sm">
+      <div class="relative h-32 overflow-hidden">
+        <img src="${ASSETS.meaningsArt}" alt="BG Meanings Classes" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent flex items-end p-3">
+          <div class="text-white">
+            <div class="text-sm font-extrabold leading-tight">BG Meanings Classes</div>
+            <div class="text-[11px] text-amber-200 font-bold">⏰ Schedule: Sat &amp; Sun @ 7:30 PM IST</div>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 space-y-2">
+        <p class="text-xs text-slate-600">Teachers explain the deeper meaning of Bhagavad Gita shlokas in simple, joyful stories.</p>
+        <button onclick="showToast('Opening BG Meanings Telegram channel...', 'blue')" class="w-full py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">
+          ✈️ Join Telegram Channel
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. BG Parayana Count Registration -->
+    <div class="glass rounded-3xl p-3.5 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-extrabold text-slate-900">📿 BG Parayana Count</div>
+        <div class="text-[11px] text-slate-600">Recited all 18 chapters today? Logged: <strong>${state.parayanaTotalToday}</strong></div>
+      </div>
+      <button onclick="state.parayanaTotalToday++; render(); showToast('18-Chapter Parayana count submitted!');" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn shrink-0 cursor-pointer">+1 Log Today</button>
+    </div>
+
+    <!-- 5. BG FAQs -->
+    <div class="glass rounded-3xl p-3.5 space-y-2">
+      <h3 class="text-sm font-extrabold text-slate-900">❓ BG FAQs</h3>
+      <div class="divide-y divide-blue-100">
+        ${faqs.map((f, i) => `
+          <div class="py-2">
+            <button onclick="state.faqOpen = state.faqOpen === ${i} ? null : ${i}; render();" class="w-full flex items-center justify-between text-left gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+              <span>${f.q}</span>
+              <span class="text-blue-600 font-extrabold shrink-0">${state.faqOpen === i ? '−' : '+'}</span>
+            </button>
+            ${state.faqOpen === i ? `
+              <div class="mt-1.5 text-xs text-slate-600 space-y-2">
+                <p>${f.a}</p>
+                <button onclick="${f.fn}" class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 font-extrabold text-xs cursor-pointer">${f.cta} →</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ---------- SUB-SCREEN: #7-INSPIRED 8-STEP BAL KRISHNA MEMORY LEARNING PATH ----------
+function renderMemoryPathScreen() {
+  const activeStep = state.role === 'student_mem' ? 4 : state.role === 'certified' || state.role === 'teacher' ? 8 : null;
+
+  return `
+    <!-- Scenic Header with Bal Krishna guiding -->
+    <div class="relative pt-1 pb-2 flex items-center justify-between gap-2">
+      <div class="rounded-3xl bg-gradient-to-b from-amber-50/95 to-yellow-100/95 border-2 border-amber-300 px-3.5 py-2.5 shadow-md flex-1">
+        <div class="text-xs font-extrabold text-blue-950 leading-snug">Your Path to<br/>Bhagavad Gita Certification</div>
+        <div class="text-[11px] font-bold text-amber-800 mt-0.5">Tap any step to view details ✨</div>
+      </div>
+      <div class="w-20 h-20 rounded-full overflow-hidden border-3 border-amber-200 shadow-lg bg-white shrink-0">
+        <img src="${ASSETS.krishna}" alt="Bal Krishna" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+    <!-- 8 Numbered Glossy Pill Steps along the Winding Path -->
+    <div class="space-y-2.5 relative">
+      ${MEMORY_PATH_STEPS.map(st => {
+        const isCurrent = activeStep === st.num;
+        const isExpanded = state.expandedPathStep === st.num;
+        return `
+          <button onclick="state.expandedPathStep = state.expandedPathStep === ${st.num} ? null : ${st.num}; render();" class="w-full step-pill rounded-[24px] p-2.5 text-left transition cursor-pointer ${isCurrent ? 'ring-3 ring-emerald-400 scale-[1.01]' : ''}">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br ${st.color} text-white flex items-center justify-center text-lg shadow-sm border-2 border-white shrink-0">${st.icon}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-extrabold text-blue-950">${st.num}</span>
+                  <span class="text-xs font-extrabold text-slate-900 truncate">${st.title}</span>
+                  ${isCurrent ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">You Are Here</span>` : ''}
+                </div>
+                <div class="text-[11px] font-semibold text-slate-600 leading-snug">${st.short}</div>
+              </div>
+              <span class="text-amber-700 font-extrabold text-xs pr-1">${isExpanded ? '−' : '+'}</span>
+            </div>
+            ${isExpanded ? `
+              <div class="mt-2 pt-2 border-t border-amber-200/80 text-xs text-slate-700 leading-relaxed pl-1">
+                ${st.detail}
+              </div>
+            ` : ''}
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    <!-- Bottom Bal Krishna Encouragement + Apply CTA -->
+    <div class="glass-gold rounded-3xl p-3.5 flex items-center gap-3">
+      <img src="${ASSETS.krishna}" alt="Bal Krishna" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm shrink-0" />
+      <div class="flex-1 space-y-2">
+        <div class="text-xs font-extrabold text-slate-900">Ready to start memorizing all 700 shlokas?</div>
+        <button onclick="openApplyModal('memory')" class="w-full py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">
+          ✨ Apply Online for Memory Course
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ---------- SUB-SCREEN: FLUENT READER LEARNING PATH ----------
+function renderFluentPathScreen() {
+  return `
+    <div class="glass-gold rounded-3xl p-3.5 flex items-center gap-3">
+      <img src="${ASSETS.fluentKid}" alt="Fluent Reader" class="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-sm shrink-0" />
+      <div>
+        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Fluent Reader Path</span>
+        <div class="text-sm font-extrabold text-slate-900 mt-1">Learn Error-Free Recitation</div>
+        <div class="text-xs text-slate-600">Age 5+ • Free Online Classes</div>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      ${FLUENT_PATH_STEPS.map(st => `
+        <div class="step-pill rounded-[24px] p-3 flex items-start gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br ${st.color} text-white flex items-center justify-center text-base shadow-sm border-2 border-white shrink-0">${st.icon}</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-slate-900">${st.num}. ${st.title}</div>
+            <div class="text-[11px] font-bold text-blue-900">${st.short}</div>
+            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${st.detail}</p>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <button onclick="openApplyModal('fluent')" class="w-full py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-extrabold glossy-green-btn cursor-pointer">
+      ✨ Apply Online for Fluent Reader Course
+    </button>
+  `;
+}
+
+function toggleEventRsvp(evId) {
+  const ev = state.events.find(e => e.id === evId);
+  if (!ev) return;
+  const isMem = state.role === 'certified' || state.role === 'teacher';
+  if (ev.rsvpByRole[state.role]) {
+    const prev = ev.rsvpByRole[state.role];
+    delete ev.rsvpByRole[state.role];
+    if (prev === 'Memory') ev.memoryCount--; else ev.fluentCount--;
+    showToast('Event interest removed', 'blue');
+  } else {
+    const cat = isMem ? 'Memory' : 'Fluent Reader';
+    ev.rsvpByRole[state.role] = cat;
+    if (isMem) ev.memoryCount++; else ev.fluentCount++;
+    showToast(`Registered under ${cat} Category!`);
+  }
+  render();
+}
+
+function openApplyModal(preselect = 'memory') {
+  showModal(`
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Apply for Srimad Bhagavad Gita</h3>
+        <button onclick="closeModal()" class="text-slate-400 font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="rounded-2xl p-2.5 text-xs font-bold ${state.batchOpen ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+        ${state.batchOpen ? '🟢 Dec 2026 Batch Registrations are OPEN!' : '⏳ Batch Closed — Join Next Batch Waitlist Queue.'}
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="block font-extrabold text-slate-700">Learning Track</label>
+        <select class="w-full rounded-2xl glass-input p-2.5 font-semibold">
+          <option ${preselect==='memory' ? 'selected' : ''}>Memory Track (18 Chapters, 700 Shlokas)</option>
+          <option ${preselect==='fluent' ? 'selected' : ''}>Fluent Reader Track (Pronunciation &amp; Recitation)</option>
+          <option ${preselect==='direct' ? 'selected' : ''}>Already Memorized — Request Pre-Final &amp; Final Exam</option>
+        </select>
+        ${state.batchOpen ? `
+          <label class="block font-extrabold text-slate-700 pt-1">Preferred Time Slot</label>
+          <select class="w-full rounded-2xl glass-input p-2.5 font-semibold">
+            <option>Morning (5:00 AM – 6:00 AM IST)</option>
+            <option>Afternoon (3:00 PM – 4:00 PM IST)</option>
+            <option>Evening (7:00 PM – 8:00 PM IST)</option>
+          </select>
+        ` : ''}
+      </div>
+      <button onclick="closeModal(); showToast(state.batchOpen ? 'Enrolled in batch! Welcome!' : 'Added to Next Batch Waitlist Queue!');" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-xs glossy-btn cursor-pointer">
+        ${state.batchOpen ? 'Confirm & Join Batch' : 'Join Next Batch Waitlist'}
+      </button>
+    </div>
+  `);
+}
+
+// ---------- SUB-SCREEN: LS / VS / FUTURE SCRIPTURE HUB ----------
+function renderScriptureHubScreen() {
+  const meta = {
+    ls: { title: 'Sri Lalitha Sahasranama', img: ASSETS.lalitha, desc: 'Learn sacred chanting & memorization of Sri Lalitha Sahasranama with guided pronunciation and batch practice.' },
+    vs: { title: 'Sri Vishnu Sahasranama', img: ASSETS.vishnu, desc: 'Master the 1,000 sacred names of Lord Maha Vishnu through free online classes and exams.' },
+    sr: { title: 'Shatasloki Ramayana', img: ASSETS.rama, desc: 'Admin-enabled scripture module ready for Shatasloki Ramayana, Soundarya Lahari, Guru Gita, and future courses.' }
+  }[state.subParam || 'ls'];
+
+  return `
+    <div class="glass rounded-3xl p-4 space-y-3.5 text-center">
+      <div class="sticker-frame w-32 h-32 mx-auto rounded-[28px] overflow-hidden p-1.5">
+        <img src="${meta.img}" alt="${meta.title}" class="w-full h-full object-cover rounded-[22px]" />
+      </div>
+      <div>
+        <h2 class="text-base font-extrabold text-slate-900">${meta.title}</h2>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${meta.desc}</p>
+      </div>
+      <div class="rounded-2xl bg-white/85 border border-blue-200/70 p-3 space-y-1 text-xs text-left">
+        <div class="font-extrabold text-blue-900">📝 Exam Structure &amp; 2-Letter Grading</div>
+        <div>• <strong>Regular Students:</strong> Weekly → Pre-Final → Final</div>
+        <div>• <strong>Already Memorized:</strong> Pre-Final → Final</div>
+        <div>• <strong>Grades:</strong> Pronunciation (A/B/C) + Memory (A/B/C)</div>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button onclick="showToast('Applied to join ${meta.title} online class!')" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-xs glossy-btn cursor-pointer">Apply to Learn Online</button>
+        <button onclick="showToast('Direct Pre-Final & Final exam request sent for ${meta.title}!')" class="w-full py-2.5 rounded-2xl bg-white border border-blue-200 text-blue-900 font-extrabold text-xs cursor-pointer">Already Memorized? Apply for Exam</button>
+      </div>
+    </div>
+  `;
+}
+
+// ---------- SUB-SCREEN: SGS GIFT DONATIONS ----------
+function renderGiftScreen() {
+  const isStaff = state.role === 'admin' || state.role === 'super_admin';
+  return `
+    <div class="glass rounded-3xl p-4 space-y-3.5">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-2xl flex items-center justify-center shadow-md">💛</div>
+        <h2 class="text-base font-extrabold text-slate-900">SGS GIFT Donations</h2>
+        <p class="text-xs text-slate-600">Sri Ganapathy Sachchidananda Gita International Foundation Trust • PayPal</p>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-blue-100/70 text-xs font-extrabold">
+        <button onclick="state.giftTab='monthly'; render();" class="py-2 rounded-xl transition cursor-pointer ${state.giftTab==='monthly' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600'}">Monthly Subscription</button>
+        <button onclick="state.giftTab='direct'; render();" class="py-2 rounded-xl transition cursor-pointer ${state.giftTab==='direct' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-600'}">Direct Payment</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        ${['$25', '$54', '$108'].map(amt => `<button onclick="recordDemoDonation('${amt}')" class="py-3 rounded-2xl bg-white border-2 border-blue-100 hover:border-blue-500 font-extrabold text-sm text-blue-900 cursor-pointer transition">${amt}</button>`).join('')}
+      </div>
+      <button onclick="recordDemoDonation('$108')" class="w-full py-3 rounded-2xl bg-[#0070BA] text-white font-extrabold text-xs glossy-btn cursor-pointer">
+        ${state.giftTab === 'monthly' ? 'Subscribe Monthly via PayPal ↗' : 'Donate Directly via PayPal ↗'}
+      </button>
+      ${isStaff ? `<button onclick="openSub('donor_ledger')" class="w-full py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-xs cursor-pointer">📋 View Current Payments &amp; Monthly Subscribers</button>` : ''}
+    </div>
+  `;
+}
+
+function recordDemoDonation(amt) {
+  const r = getRoleObj();
+  state.donations.unshift({ id: Date.now(), name: `${r.name} ${r.surname}`, amount: amt, type: state.giftTab === 'monthly' ? 'Monthly' : 'Direct', date: 'Just now', initials: (r.name[0] + r.surname[0]).toUpperCase(), color: 'bg-blue-100 text-blue-800' });
+  if (state.giftTab === 'monthly') state.monthlySubscribers.unshift({ name: `${r.name} ${r.surname}`, amount: `${amt}/mo`, since: 'Dec 2026', totalMonths: 1, status: 'Active', history: [`Dec 2026 • ${amt} ✓`] });
+  state.adminUnreadDonations++;
+  state.superAdminUnreadDonations++;
+  render();
+  showToast(`Thank you! ${amt} ${state.giftTab} PayPal donation recorded.`);
+}
+
+// ---------- TAB 2: ROLE-ADAPTIVE DASHBOARD ----------
+function renderDashboardTab() {
+  if (state.role === 'student_mem') return renderMemoryStudentDash();
+  if (state.role === 'fluent') return renderFluentDash();
+  if (state.role === 'certified') return renderCertifiedDash();
+  if (state.role === 'teacher') return renderTeacherDash();
+  if (state.role === 'admin') return renderAdminDash();
+  if (state.role === 'super_admin') return renderSuperAdminDash();
+  return renderHomeTab();
+}
+
+function renderMemoryStudentDash() {
+  const completedCount = state.studentExams.filter(e => e.status === 'completed').length;
+  return `
+    <!-- Student Status + #1-Inspired "Your Gita Journey" Progress Bar -->
+    <div class="glass-blue rounded-3xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">Memory Track</span>
+            ${statusPill('Regular')}
+          </div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">ID: BG-MEM-2026-1042</div>
+          <div class="text-xs text-slate-600">Morning Batch • 6:00 AM – 7:00 AM IST</div>
+        </div>
+        <button onclick="showToast('Slot change request sent to Admin!')" class="px-2.5 py-1.5 rounded-xl bg-white text-blue-900 text-[11px] font-extrabold border border-blue-200 cursor-pointer">Change Slot</button>
+      </div>
+
+      <button onclick="openSub('memory_path')" class="w-full rounded-2xl bg-white/90 border border-amber-300 p-2.5 text-left space-y-1.5 cursor-pointer hover:bg-amber-50/70 transition">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-extrabold text-blue-950">🦚 Your Gita Journey: Step 4 of 8</span>
+          <span class="text-[11px] font-extrabold text-amber-800">View Path →</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-blue-100 overflow-hidden">
+          <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500"></div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Weekly Class Structure (Days 1-2 Common + Days 3-5 Batch) -->
+    <div class="glass rounded-3xl p-3.5 space-y-2">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-extrabold text-slate-900">🗓️ Weekly Class Schedule</h3>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${state.classesCalledOff ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+          ${state.classesCalledOff ? 'Classes Called Off' : 'Active This Week'}
+        </span>
+      </div>
+      ${state.classesCalledOff ? `
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-900">🪔 <strong>Weekly Classes Called Off</strong> for <em>${state.calledOffWeek}</em>.</div>
+      ` : `
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-2xl bg-blue-50/90 border border-blue-200 p-2.5">
+            <div class="font-extrabold text-blue-900">Days 1–2 • Common</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Mon–Tue • Multi-batch pronunciation</div>
+          </div>
+          <div class="rounded-2xl bg-indigo-50/90 border border-indigo-200 p-2.5">
+            <div class="font-extrabold text-indigo-900">Days 3–5 • My Batch</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Wed–Fri • Individual recitation</div>
+          </div>
+        </div>
+      `}
+      <button onclick="showToast('Opening Google Drive BG Audio/Video & Script...', 'blue')" class="w-full py-2 rounded-2xl bg-white border border-blue-200 text-blue-800 text-xs font-extrabold cursor-pointer">🎧 Open BG Audio / Video &amp; Script (Google Drive) ↗</button>
+    </div>
+
+    <!-- Exams & 2-Letter Grades -->
+    <div class="glass rounded-3xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">📝 Exams &amp; 2-Letter Grades</h3>
+          <div class="text-[11px] text-slate-500">1st = Pronunciation • 2nd = Memory (A–C)</div>
+        </div>
+        <button onclick="openSub('exam_schedule')" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 text-[11px] font-extrabold cursor-pointer">Full Schedule →</button>
+      </div>
+      <div class="space-y-1.5">
+        ${state.studentExams.slice(2, 5).map(e => `
+          <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3 py-2 text-xs">
+            <div class="min-w-0"><div class="font-extrabold text-slate-800">${e.wk} • ${e.topic}</div><div class="text-[11px] text-slate-500">${e.date}</div></div>
+            ${e.status === 'missed' ? gradeBadge('Missed') : gradeBadge(e.p + e.m)}
+          </div>
+        `).join('')}
+      </div>
+      <div class="pt-1 border-t border-blue-100 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-extrabold text-slate-800">Upcoming: Week 6 (Ch 3: 1–20)</span>
+          <span class="text-[11px] font-bold ${state.examCalledOff ? 'text-amber-700' : 'text-emerald-700'}">${state.examCalledOff ? 'Called Off' : 'Friday Slot Open'}</span>
+        </div>
+        ${state.examCalledOff ? `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-900">🪔 Weekend exams called off for <em>${state.calledOffWeek}</em>.</div>
+        ` : `
+          <div class="grid grid-cols-2 gap-2">
+            ${['Sat 10:00 AM', 'Sat 5:00 PM', 'Sun 9:00 AM', 'Sun 4:00 PM'].map(sl => `
+              <button onclick="state.bookedExamSlot='${sl}'; render(); showToast('Exam slot booked: ${sl}');" class="py-2 rounded-2xl text-xs font-extrabold border transition cursor-pointer ${
+                state.bookedExamSlot === sl ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-800 border-blue-200 hover:border-blue-500'
+              }">${state.bookedExamSlot === sl ? '✓ ' : ''}${sl}</button>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="openSub('exam_schedule')" class="glass rounded-3xl p-3.5 text-left space-y-1 cursor-pointer">
+        <div class="text-xs font-extrabold text-slate-900">🏆 Completed Exams</div>
+        <div class="text-lg font-extrabold text-blue-800">${completedCount} / 35</div>
+        <div class="text-[11px] text-slate-500">1 Missed • Tap all →</div>
+      </button>
+      <div class="glass rounded-3xl p-3.5 space-y-1">
+        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-900">✅ Attendance</span><span class="text-[10px] font-bold text-slate-400">Read-Only</span></div>
+        <div class="text-lg font-extrabold text-emerald-700">94%</div>
+        <div class="text-[11px] text-slate-500">Marked by teacher</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStudentExamScheduleScreen() {
+  return `
+    <div class="glass-blue rounded-3xl p-3.5 space-y-1 text-xs">
+      <div class="font-extrabold text-blue-950">2-Letter Result Guide</div>
+      <div class="text-slate-700">• <strong>1st Letter (A / B / C):</strong> Pronunciation clarity (A highest, C lowest)</div>
+      <div class="text-slate-700">• <strong>2nd Letter (A / B / C):</strong> Memory accuracy (A highest, C lowest)</div>
+    </div>
+    <div class="space-y-2">
+      ${state.studentExams.map(e => `
+        <div class="glass rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-slate-900">${e.wk} — ${e.topic}</div>
+            <div class="text-[11px] text-slate-500">${e.date} • ${e.status === 'completed' ? `Pronunciation: ${e.p} | Memory: ${e.m}` : e.status === 'missed' ? 'Missed exam (Irregular)' : 'Upcoming — Select slot on Dashboard'}</div>
+          </div>
+          ${e.status === 'completed' ? gradeBadge(e.p + e.m) : e.status === 'missed' ? gradeBadge('Missed') : gradeBadge('Upcoming')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderFluentDash() {
+  const isCompleted = state.fluentMode === 'completed';
+  return `
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 border border-white text-xs font-extrabold">
+      <button onclick="state.fluentMode='active'; render();" class="py-1.5 rounded-xl cursor-pointer ${!isCompleted ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600'}">Active Fluent Learner</button>
+      <button onclick="state.fluentMode='completed'; render();" class="py-1.5 rounded-xl cursor-pointer ${isCompleted ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600'}">Completed Fluent</button>
+    </div>
+    ${!isCompleted ? `
+      <div class="glass-blue rounded-3xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-600 text-white">Fluent Reader Batch</span>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">ID: BG-FLU-2025-4418</div>
+            <div class="text-xs text-slate-600">Days 1–2 Common • Days 3–5 Batch (3:00 PM)</div>
+          </div>
+          <button onclick="showToast('Slot change request sent to Admin!')" class="px-2.5 py-1.5 rounded-xl bg-white text-blue-900 text-[11px] font-extrabold border border-blue-200 cursor-pointer">Change Slot</button>
+        </div>
+        <button onclick="showToast('Opening Google Drive BG Audio/Video & Script...', 'blue')" class="w-full py-2 rounded-2xl bg-white border border-blue-200 text-blue-800 text-xs font-extrabold cursor-pointer">🎧 Open BG Audio/Video &amp; Script ↗</button>
+      </div>
+    ` : `
+      <div class="glass rounded-3xl p-4 space-y-2 border-l-4 border-l-emerald-500">
+        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Completed Fluent Reader</span>
+        <div class="text-sm font-extrabold text-slate-900">Trained Fluent Reciter — All 18 Chapters</div>
+        <button onclick="showToast('Opening Google Drive BG Audio/Script...', 'blue')" class="px-3 py-1.5 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold cursor-pointer">🎧 Practice Audio &amp; Script ↗</button>
+      </div>
+    `}
+    <div class="glass-gold rounded-3xl p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <div class="text-sm font-extrabold text-amber-950">🧠 ${isCompleted ? 'Take the Next Step: Memorize BG' : 'Ready to Memorize All 700 Shlokas?'}</div>
+        <button onclick="openSub('memory_path')" class="text-[11px] font-extrabold text-blue-800 underline cursor-pointer shrink-0">See Path</button>
+      </div>
+      <p class="text-xs text-slate-700">${isCompleted ? 'Apply for the upcoming BG Memory course to memorize all 18 chapters.' : 'Request a switch from Fluent Reader batch to Memory class (Admin reviews & approves).'}</p>
+      <button onclick="showToast('Request to join BG Memory Class sent to Admin!')" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-extrabold glossy-gold-btn cursor-pointer">
+        ${isCompleted ? 'Apply for BG Memory Course' : 'Request Switch to Memory Class'}
+      </button>
+    </div>
+    <div class="glass rounded-3xl p-3.5 space-y-2">
+      <div class="text-xs font-extrabold text-slate-900">📿 Parayana &amp; Meaning Classes</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="state.parayanaTotalToday++; render(); showToast('Parayana count logged!');" class="p-2.5 rounded-2xl bg-white border border-blue-100 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-800">Parayana Count</div><div class="text-[11px] text-blue-700 font-bold">+1 Log (Today: ${state.parayanaTotalToday})</div></button>
+        <button onclick="openSub('bg_hub')" class="p-2.5 rounded-2xl bg-white border border-blue-100 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-800">Upcoming Parayana</div><div class="text-[11px] text-sky-700 font-bold">RSVP (Fluent Cat.) →</div></button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCertifiedDash() {
+  const isDist = state.certifiedGrade === 'distinction';
+  return `
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 border border-white text-xs font-extrabold">
+      <button onclick="state.certifiedGrade='distinction'; render();" class="py-1.5 rounded-xl cursor-pointer ${isDist ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-600'}">🏅 Distinction (AA)</button>
+      <button onclick="state.certifiedGrade='first'; render();" class="py-1.5 rounded-xl cursor-pointer ${!isDist ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-600'}">🎖️ First Class (AB)</button>
+    </div>
+    <div class="glass-gold rounded-3xl p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500 text-white">${isDist ? 'Gold Medal • Distinction' : 'BG Certified • First Class'}</span>
+            ${gradeBadge(isDist ? 'AA' : 'AB')}
+          </div>
+          <div class="text-base font-extrabold text-slate-900 mt-1">Permanent BG ID: SGS-BG-04821</div>
+        </div>
+        <button onclick="setTab('gallery')" class="px-2.5 py-1.5 rounded-xl bg-white text-blue-800 text-xs font-extrabold border border-blue-200 cursor-pointer">Gallery ↗</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 font-bold text-emerald-800">🪪 ID Card: Collected ✓</div>
+        <div class="rounded-xl bg-amber-100/80 border border-amber-300 px-2.5 py-1.5 font-bold text-amber-900">👘 Dress: Pending</div>
+      </div>
+    </div>
+    ${isDist ? `
+      <div class="rounded-3xl p-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white glossy-gold-btn space-y-2">
+        <div class="text-sm font-extrabold">🌟 Become a BG Teacher</div>
+        <p class="text-xs text-amber-50">You passed BG Memory Final with Distinction! Apply to teach upcoming batches.</p>
+        <button onclick="showToast('BG Teacher application submitted to Admin!')" class="px-4 py-2 rounded-full bg-white text-orange-700 text-xs font-extrabold cursor-pointer">Apply as BG Teacher</button>
+      </div>
+    ` : `
+      <div class="glass rounded-3xl p-4 space-y-2 border-l-4 border-l-amber-500">
+        <div class="text-sm font-extrabold text-slate-900">🎯 Aim for Distinction (AA)?</div>
+        <p class="text-xs text-slate-600">Re-attempt the final exam to earn Distinction &amp; Gold Medal eligibility.</p>
+        <button onclick="showToast('Distinction upgrade exam request sent to Admin!')" class="px-4 py-2 rounded-full bg-amber-500 text-white text-xs font-extrabold cursor-pointer">Apply for Distinction Exam</button>
+      </div>
+    `}
+    <div class="glass rounded-3xl p-3.5 space-y-2">
+      <div class="text-xs font-extrabold text-slate-900">📿 Parayana &amp; Spiritual Practice</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="state.parayanaTotalToday++; render(); showToast('18-Chapter Parayana count submitted!');" class="p-2.5 rounded-2xl bg-white border border-blue-100 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-800">Parayana Count</div><div class="text-[11px] text-blue-700 font-bold">+1 Log (Today: ${state.parayanaTotalToday})</div></button>
+        <button onclick="openSub('bg_hub')" class="p-2.5 rounded-2xl bg-white border border-blue-100 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-800">Upcoming Parayana</div><div class="text-[11px] text-emerald-700 font-bold">RSVP (Memory Cat.) →</div></button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTeacherDash() {
+  const myBatches = state.activeBatchesByScripture.BG.slice(0, 2);
+  return `
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 border border-white text-xs font-extrabold">
+      <button onclick="state.teacherDashTab='teaching'; render();" class="py-2 rounded-xl cursor-pointer ${state.teacherDashTab==='teaching' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600'}">👩‍🏫 BG Teaching</button>
+      <button onclick="state.teacherDashTab='learning'; render();" class="py-2 rounded-xl cursor-pointer ${state.teacherDashTab==='learning' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-600'}">🪷 My Learning (LS)</button>
+    </div>
+    ${state.teacherDashTab === 'teaching' ? `
+      <div class="rounded-3xl p-3.5 ${state.teacherThuSubmitted ? 'bg-emerald-50 border border-emerald-200' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white glossy-btn'} space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold">${state.teacherThuSubmitted ? '✓ Weekend Exam Availability Submitted' : '⏰ Thursday: Weekend Exam Availability'}</div>
+          ${!state.teacherThuSubmitted ? `<button onclick="state.teacherThuSubmitted=true; render(); showToast('Weekend exam availability submitted!');" class="px-3 py-1 rounded-full bg-white text-blue-800 text-xs font-extrabold cursor-pointer shrink-0">Submit</button>` : ''}
+        </div>
+        <p class="text-[11px] ${state.teacherThuSubmitted ? 'text-emerald-800' : 'text-blue-100'}">${state.teacherThuSubmitted ? 'Available Sat 10AM–12PM & Sun 4PM–6PM.' : 'Submit availability every Thursday to conduct weekend tests.'}</p>
+      </div>
+      <div class="space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950 px-1">My BG Batches (Tap for Attendance &amp; Grades)</h3>
+        <div class="grid grid-cols-2 gap-3">
+          ${myBatches.map(b => `
+            <button onclick="openSub('batch_detail','${b.id}')" class="glass rounded-3xl p-3.5 text-left space-y-1.5 hover:scale-[1.02] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg">⏰</div>
+              <div class="text-xs font-extrabold text-blue-800">${b.slot}</div>
+              <div class="text-xs font-bold text-slate-900 leading-tight">${b.label}</div>
+              <div class="text-[11px] text-slate-600">${b.regular} Reg • ${b.irregular} Irreg • ${b.dropout} Drop</div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">🌴 Leave Management &amp; History</h3>
+          <button onclick="openLeaveModal()" class="px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-extrabold cursor-pointer">+ Apply Leave</button>
+        </div>
+        <div class="space-y-1.5">
+          ${state.leaves.map(l => `
+            <div class="rounded-2xl bg-white/85 border border-blue-100 p-2.5 text-xs">
+              <div class="font-extrabold text-slate-800">${l.dates} • <span class="text-blue-800">${l.slot}</span></div>
+              <div class="text-[11px] ${l.status.startsWith('Declined') ? 'text-rose-700' : 'text-emerald-700'} font-bold mt-0.5">${l.status}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : `
+      <div class="glass rounded-3xl p-4 space-y-2 border-l-4 border-l-rose-500">
+        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Sri Lalitha Sahasranama Student</span>
+        <div class="text-sm font-extrabold text-slate-900">Student ID: LS-2026-0315</div>
+        <div class="text-xs text-slate-600">Days 1–2 Common • Days 3–5 Batch (8:30 PM IST) • Latest Grade: ${gradeBadge('AA')}</div>
+      </div>
+    `}
+  `;
+}
+
+function openLeaveModal() {
+  showModal(`
+    <div class="space-y-3 text-xs">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-slate-900">Apply for Teacher Leave</h3><button onclick="closeModal()" class="text-slate-400 font-bold cursor-pointer">✕</button></div>
+      <div class="space-y-2">
+        <label class="block font-extrabold">Batch / Time Slot</label>
+        <select id="lv-slot" class="w-full rounded-2xl glass-input p-2.5 font-semibold"><option>5:00 AM – 6:00 AM (BG Memory A)</option><option>7:00 PM – 8:00 PM (BG Memory C)</option><option>All Batches</option></select>
+        <label class="block font-extrabold">Date(s)</label>
+        <input id="lv-dates" type="text" value="Dec 22–23, 2026 (2 days)" class="w-full rounded-2xl glass-input p-2.5 font-semibold" />
+      </div>
+      <button onclick="submitTeacherLeave()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold glossy-btn cursor-pointer">Submit Leave Request</button>
+    </div>
+  `);
+}
+function submitTeacherLeave() {
+  const slot = document.getElementById('lv-slot').value;
+  const dates = document.getElementById('lv-dates').value || 'Dec 22, 2026';
+  state.leaves.unshift({ dates, slot, status: 'Pending Admin Review' });
+  state.approvals.unshift({ id: 'ap_' + Date.now(), kind: 'Teacher Leave', title: 'Smt. Lakshmi Narayanan', detail: `${slot} • ${dates}`, status: 'pending', substitute: '', comment: '' });
+  closeModal(); render();
+  showToast('Leave submitted! Admin will check substitute availability.');
+}
+
+function findBatchById(id) {
+  for (const list of Object.values(state.activeBatchesByScripture)) {
+    const found = list.find(b => b.id === id);
+    if (found) return found;
+  }
+  return state.activeBatchesByScripture.BG[0];
+}
+
+function renderBatchDetailScreen() {
+  const b = findBatchById(state.subParam);
+  const readOnly = state.role === 'super_admin';
+  return `
+    <div class="glass-blue rounded-3xl p-3.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold text-blue-800">${b.slot}</div>
+          <div class="text-sm font-extrabold text-slate-900">${b.label}</div>
+          <div class="text-[11px] text-slate-600">👩‍🏫 Teacher: <strong>${b.teacher}</strong></div>
+        </div>
+        ${!readOnly ? `<button onclick="showToast('Slot change request sent to Admin!')" class="px-2.5 py-1.5 rounded-xl bg-white text-blue-900 text-[11px] font-extrabold border border-blue-200 cursor-pointer shrink-0">Change Slot</button>` : `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">View Only</span>`}
+      </div>
+      <div class="flex gap-1.5 pt-0.5">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Regular: ${b.regular}</span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Irregular: ${b.irregular}</span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Dropout: ${b.dropout}</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 text-xs font-extrabold">
+      <button onclick="state.batchDetailTab='students'; render();" class="py-1.5 rounded-xl cursor-pointer ${state.batchDetailTab==='students' ? 'bg-blue-600 text-white' : 'text-slate-600'}">Attendance &amp; Status</button>
+      <button onclick="state.batchDetailTab='exams'; render();" class="py-1.5 rounded-xl cursor-pointer ${state.batchDetailTab==='exams' ? 'bg-blue-600 text-white' : 'text-slate-600'}">All Exam Grades (A–C)</button>
+    </div>
+    <div class="space-y-2">
+      ${b.students.map((st, idx) => state.batchDetailTab === 'students' ? `
+        <div class="glass rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold text-slate-900">${st.name}</span>${statusPill(st.status)}</div><div class="text-[11px] text-slate-500 mt-0.5">${st.id} • Attendance: <strong>${st.attPct}%</strong></div></div>
+          ${readOnly ? `<span class="text-xs font-extrabold ${st.presentToday ? 'text-emerald-700' : 'text-rose-700'}">${st.presentToday ? 'Present' : 'Absent'}</span>` : `<button onclick="toggleStudentAtt('${b.id}', ${idx})" class="px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer ${st.presentToday ? 'bg-emerald-600 text-white' : 'bg-rose-100 text-rose-700'}">${st.presentToday ? '✓ Present' : '✕ Absent'}</button>`}
+        </div>
+      ` : `
+        <div class="glass rounded-2xl p-3 space-y-2">
+          <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold text-slate-900">${st.name}</span>${statusPill(st.status)}</div><span class="text-[11px] text-slate-500">${st.id}</span></div>
+          <div class="grid grid-cols-4 gap-1 text-[11px] text-center">
+            <div class="rounded-xl bg-white/90 p-1.5"><div class="text-slate-400 mb-0.5">Weekly</div>${gradeBadge(st.wk)}</div>
+            <div class="rounded-xl bg-white/90 p-1.5"><div class="text-slate-400 mb-0.5">Rev</div>${gradeBadge(st.rev)}</div>
+            <div class="rounded-xl bg-white/90 p-1.5"><div class="text-slate-400 mb-0.5">Pre-Fin</div>${gradeBadge(st.pre)}</div>
+            <div class="rounded-xl bg-white/90 p-1.5"><div class="text-slate-400 mb-0.5">Final</div>${gradeBadge(st.fin)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function toggleStudentAtt(batchId, idx) { const b = findBatchById(batchId); b.students[idx].presentToday = !b.students[idx].presentToday; render(); }
+
+// ---------- ADMIN & SUPER ADMIN DASHBOARDS ----------
+function renderAdminDash() {
+  const pendingCount = state.approvals.filter(a => a.status === 'pending').length;
+  const pendingId = state.fulfillmentList.filter(f => f.idStatus === 'Pending').length;
+  const pendingDress = state.fulfillmentList.filter(f => f.dressStatus === 'Pending').length;
+  const topEv = state.events[0];
+  return `
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="openSub('donor_ledger')" class="glass-gold rounded-3xl p-3.5 text-left relative cursor-pointer">
+        ${state.adminUnreadDonations > 0 ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold">${state.adminUnreadDonations} new</span>` : `<span class="absolute top-2.5 right-2.5 text-[11px] text-emerald-700 font-extrabold">Reviewed</span>`}
+        <div class="text-lg">💛</div><div class="text-xs font-extrabold text-slate-900 mt-1">SGS GIFT Payments</div><div class="text-[11px] text-slate-600">Current + Monthly List →</div>
+      </button>
+      <button onclick="openSub('approvals')" class="glass rounded-3xl p-3.5 text-left relative cursor-pointer">
+        ${pendingCount > 0 ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">${pendingCount}</span>` : ''}
+        <div class="text-lg">📥</div><div class="text-xs font-extrabold text-slate-900 mt-1">Approval Queue</div><div class="text-[11px] text-slate-600">Sub Picker &amp; Comments →</div>
+      </button>
+    </div>
+
+    <div class="glass rounded-3xl p-3.5 space-y-2.5">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950">Batch &amp; Exam Operations</h3>
+      <div class="rounded-2xl bg-white/85 p-3 space-y-2 text-xs border border-blue-100">
+        <div class="font-extrabold text-slate-900">🚀 Kick Off New Batch</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <select id="ko-scr" class="col-span-3 rounded-xl glass-input px-2 py-1.5 font-bold"><option>Srimad Bhagavad Gita (BG)</option><option>Sri Lalitha Sahasranama (LS)</option><option>Sri Vishnu Sahasranama (VS)</option><option>Shatasloki Ramayana (SR)</option></select>
+          <select id="ko-mo" class="col-span-2 rounded-xl glass-input px-2 py-1.5 font-bold"><option>May</option><option>June</option><option>December</option><option>January</option></select>
+          <select id="ko-yr" class="rounded-xl glass-input px-2 py-1.5 font-bold"><option>2027</option><option>2026</option></select>
+        </div>
+        <button onclick="kickOffBatch()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-extrabold cursor-pointer">Kick Off Batch &amp; Notify Waitlist</button>
+      </div>
+      <div class="rounded-2xl bg-white/85 p-3 space-y-2 text-xs border border-blue-100">
+        <div class="font-extrabold text-slate-900">🪔 Call Off Weekly Classes / Weekend Exams</div>
+        <select onchange="state.calledOffWeek=this.value;" class="w-full rounded-xl glass-input px-2 py-1.5 font-bold">
+          <option ${state.calledOffWeek.includes('Dec 14') ? 'selected' : ''}>Dec 14–20, 2026 (Festival Week)</option>
+          <option ${state.calledOffWeek.includes('Jan 11') ? 'selected' : ''}>Jan 11–17, 2027 (Sankranti Week)</option>
+          <option ${state.calledOffWeek.includes('Feb 15') ? 'selected' : ''}>Feb 15–21, 2027 (Maha Shivaratri)</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="state.classesCalledOff=!state.classesCalledOff; render(); showToast(state.classesCalledOff ? 'Weekly classes called off!' : 'Weekly classes resumed!');" class="py-2 rounded-xl font-extrabold cursor-pointer ${state.classesCalledOff ? 'bg-amber-500 text-white' : 'bg-blue-50 text-blue-900 border border-blue-200'}">${state.classesCalledOff ? '✓ Classes Off' : 'Call Off Classes'}</button>
+          <button onclick="state.examCalledOff=!state.examCalledOff; render(); showToast(state.examCalledOff ? 'Weekend exams called off!' : 'Weekend exams resumed!');" class="py-2 rounded-xl font-extrabold cursor-pointer ${state.examCalledOff ? 'bg-amber-500 text-white' : 'bg-blue-50 text-blue-900 border border-blue-200'}">${state.examCalledOff ? '✓ Exams Off' : 'Call Off Exams'}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <button onclick="openSub('fulfillment')" class="glass rounded-3xl p-3 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-900">🪪 ID &amp; Dress</div><div class="text-[11px] text-slate-600 mt-0.5">${pendingId} ID • ${pendingDress} Dress</div></button>
+      <button onclick="openSub('batch_detail','bg_b1')" class="glass rounded-3xl p-3 text-left cursor-pointer"><div class="text-xs font-extrabold text-slate-900">📊 All Exam Grades</div><div class="text-[11px] text-blue-800 font-bold mt-0.5">View A/B/C Results →</div></button>
+    </div>
+
+    <div class="glass rounded-3xl p-3.5 space-y-2.5">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950">Scripture Visibility (Live on Home)</h3>
+      <div class="space-y-1.5 text-xs">
+        ${[{ key: 'ls', name: 'Sri Lalitha Sahasranama' }, { key: 'vs', name: 'Sri Vishnu Sahasranama' }, { key: 'sr', name: 'Shatasloki Ramayana' }].map(s => `
+          <div class="flex items-center justify-between bg-white/85 rounded-2xl px-3 py-2">
+            <span class="font-extrabold text-slate-800">${s.name}</span>
+            <button onclick="state.scriptures.${s.key}=!state.scriptures.${s.key}; render(); showToast('${s.name} ' + (state.scriptures.${s.key} ? 'enabled on Home' : 'hidden from Home'));" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer ${state.scriptures[s.key] ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">${state.scriptures[s.key] ? 'Visible' : 'Hidden'}</button>
+          </div>
+        `).join('')}
+      </div>
+      <div class="pt-1 border-t border-blue-100 flex items-center justify-between text-xs">
+        <div><div class="font-extrabold text-slate-900">📣 Upcoming Parayana</div><div class="text-[11px] text-slate-600"><strong>${topEv.memoryCount} Memory</strong> • <strong>${topEv.fluentCount} Fluent</strong></div></div>
+        <button onclick="openSub('event_announce')" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">+ Announce</button>
+      </div>
+    </div>
+  `;
+}
+function kickOffBatch() {
+  const scr = document.getElementById('ko-scr').value, mo = document.getElementById('ko-mo').value, yr = document.getElementById('ko-yr').value;
+  state.batchOpen = true;
+  showToast(`Kicked off ${scr} — ${mo} ${yr} batch! Waitlist notified.`);
+}
+
+function renderSuperAdminDash() {
+  const scKey = state.superScriptureTab;
+  const batches = state.activeBatchesByScripture[scKey] || [];
+  return `
+    <div class="rounded-2xl bg-indigo-950/90 text-white p-3 flex items-center gap-2.5 text-xs shadow-sm">
+      <span class="text-base">👁️</span>
+      <div><strong>Super Admin — View Only:</strong> Monitor active batches across scriptures, donations, and Parayana RSVPs. No edit actions.</div>
+    </div>
+    <button onclick="openSub('donor_ledger')" class="w-full glass-gold rounded-3xl p-4 text-left flex items-center justify-between cursor-pointer">
+      <div>
+        <div class="flex items-center gap-2"><span class="text-sm font-extrabold text-slate-900">💛 SGS GIFT Payments &amp; Subscribers</span>${state.superAdminUnreadDonations > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold">${state.superAdminUnreadDonations} new</span>` : `<span class="text-[11px] font-extrabold text-emerald-700">Reviewed</span>`}</div>
+        <div class="text-xs text-slate-700 mt-0.5">${state.donations.length} recent • ${state.monthlySubscribers.length} active monthly subscribers</div>
+      </div>
+      <span class="text-amber-900 font-extrabold text-xs">View →</span>
+    </button>
+    <div class="glass rounded-3xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between"><h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950">Active Batches by Scripture</h3><span class="text-[11px] font-bold text-slate-500">Tap batch for roster</span></div>
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-blue-100/70 text-xs font-extrabold">
+        ${[{ k: 'BG', l: 'BG (3)' }, { k: 'LS', l: 'LS (1)' }, { k: 'VS', l: 'VS (1)' }].map(t => `<button onclick="state.superScriptureTab='${t.k}'; render();" class="py-1.5 rounded-xl cursor-pointer ${scKey===t.k ? 'bg-white text-blue-900 shadow-sm' : 'text-slate-600'}">${t.l}</button>`).join('')}
+      </div>
+      <div class="space-y-2">
+        ${batches.map(b => `
+          <button onclick="openSub('batch_detail','${b.id}')" class="w-full rounded-2xl bg-white/90 border border-blue-100 p-3 text-left space-y-1.5 hover:border-blue-400 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold text-slate-900">${b.label}</span><span class="text-[11px] font-extrabold text-blue-800">${b.slot}</span></div>
+            <div class="text-[11px] text-slate-600">👩‍🏫 Teacher: <strong>${b.teacher}</strong></div>
+            <div class="flex items-center justify-between pt-0.5">
+              <div class="flex gap-1.5"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10px] font-extrabold">Students: ${b.count}</span><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Reg: ${b.regular}</span><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Irreg: ${b.irregular}</span></div>
+              <span class="text-[11px] font-extrabold text-blue-700">Roster →</span>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="glass rounded-3xl p-3.5 space-y-2">
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-950">Parayana RSVP Breakdown (Read-Only)</h3>
+      ${state.events.map(ev => `
+        <div class="rounded-2xl bg-white/85 p-2.5 text-xs space-y-1">
+          <div class="font-extrabold text-slate-900">${ev.venue}</div><div class="text-[11px] text-slate-500">${ev.date}</div>
+          <div class="flex gap-2 pt-0.5"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[11px]">Memory: ${ev.memoryCount}</span><span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-extrabold text-[11px]">Fluent: ${ev.fluentCount}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderDonorLedgerScreen() {
+  const isSuper = state.role === 'super_admin';
+  return `
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 text-xs font-extrabold">
+      <button onclick="state.donorTab='current'; render();" class="py-2 rounded-xl cursor-pointer ${state.donorTab==='current' ? 'bg-blue-600 text-white' : 'text-slate-600'}">Current Payments (${state.donations.length})</button>
+      <button onclick="state.donorTab='monthly'; render();" class="py-2 rounded-xl cursor-pointer ${state.donorTab==='monthly' ? 'bg-blue-600 text-white' : 'text-slate-600'}">Monthly Subscribers (${state.monthlySubscribers.length})</button>
+    </div>
+    ${state.donorTab === 'current' ? `
+      <div class="glass rounded-3xl p-3.5 space-y-2">
+        <div class="text-[11px] font-bold text-slate-500 px-1">${isSuper ? 'Read-Only Super Admin View • ' : ''}Unread counter reset to 0</div>
+        ${state.donations.map(d => `
+          <div class="rounded-2xl bg-white/90 border border-blue-100 p-2.5 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0"><div class="w-10 h-10 rounded-full ${d.color} font-extrabold text-xs flex items-center justify-center shrink-0">${d.initials}</div><div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">${d.name}</div><div class="text-[11px] text-slate-500">${d.date}</div></div></div>
+            <div class="text-right shrink-0"><div class="text-sm font-extrabold text-slate-900">${d.amount}</div><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${d.type==='Monthly' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800'}">${d.type}</span></div>
+          </div>
+        `).join('')}
+      </div>
+    ` : `
+      <div class="space-y-2.5">
+        ${state.monthlySubscribers.map(sub => `
+          <div class="glass rounded-3xl p-3.5 space-y-2 text-xs">
+            <div class="flex items-center justify-between"><div><div class="font-extrabold text-slate-900">${sub.name}</div><div class="text-[11px] text-slate-500">Since ${sub.since} • ${sub.totalMonths} payments</div></div><div class="text-right"><div class="text-sm font-extrabold text-purple-800">${sub.amount}</div><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${sub.status}</span></div></div>
+            <div class="rounded-2xl bg-white/85 p-2 space-y-1 text-[11px] text-slate-700 border border-blue-100"><div class="font-extrabold text-slate-500 uppercase text-[10px]">Recent Payment History</div>${sub.history.map(h => `<div class="font-semibold">${h}</div>`).join('')}</div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+}
+
+function renderApprovalsScreen() {
+  return `<div class="space-y-2.5">${state.approvals.map(a => `
+    <div class="glass rounded-3xl p-3.5 space-y-2 text-xs">
+      <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">${a.kind}</span><span class="text-[11px] font-extrabold ${a.status==='approved' ? 'text-emerald-700' : a.status==='declined' ? 'text-rose-700' : 'text-amber-700'}">${a.status==='approved' ? '✓ Approved' : a.status==='declined' ? '✕ Declined' : 'Pending'}</span></div>
+      <div class="font-extrabold text-slate-900">${a.title}</div>
+      <div class="text-slate-600">${a.detail}</div>
+      ${a.substitute ? `<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 font-bold text-emerald-800">Substitute Assigned: ${a.substitute}</div>` : ''}
+      ${a.comment ? `<div class="rounded-xl bg-rose-50 border border-rose-200 px-2.5 py-1.5 font-bold text-rose-800">Admin Comment: "${a.comment}"</div>` : ''}
+      ${a.status === 'pending' ? `
+        ${a.kind === 'Teacher Leave' ? `<div class="space-y-1.5 pt-1"><label class="block text-[11px] font-extrabold text-slate-700">Select Substitute Teacher (after offline check):</label><select id="sub_${a.id}" class="w-full rounded-xl glass-input p-2 font-semibold">${SUBSTITUTE_TEACHERS.map(t => `<option>${t}</option>`).join('')}</select></div>` : ''}
+        <div class="flex gap-2 pt-1"><button onclick="approveReq('${a.id}')" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-extrabold cursor-pointer">Approve</button><button onclick="openDeclineModal('${a.id}')" class="px-3.5 py-2 rounded-xl bg-rose-100 text-rose-800 font-extrabold cursor-pointer">Decline + Comment</button></div>
+      ` : ''}
+    </div>
+  `).join('')}</div>`;
+}
+function approveReq(id) {
+  const a = state.approvals.find(x => x.id === id);
+  if (!a) return;
+  if (a.kind === 'Teacher Leave') {
+    const sel = document.getElementById('sub_' + id);
+    a.substitute = sel ? sel.value.replace(' (Available)', '') : 'Smt. Vidya Shankar';
+    state.leaves.unshift({ dates: 'Dec 14–15, 2026', slot: '5:00 AM – 6:00 AM', status: `Approved • Substitute: ${a.substitute}` });
+  }
+  a.status = 'approved'; render();
+  showToast(a.substitute ? `Approved with substitute ${a.substitute}!` : 'Request approved & user notified!');
+}
+function openDeclineModal(id) {
+  const a = state.approvals.find(x => x.id === id);
+  const suggestion = a.kind === 'Teacher Leave' ? 'No other teacher available for these dates.' : 'Target batch currently has no vacancy. Please choose Evening 8 PM.';
+  showModal(`<div class="space-y-3 text-xs"><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Decline with Comment</h3><button onclick="closeModal()" class="text-slate-400 font-bold cursor-pointer">✕</button></div><div class="font-bold text-slate-700">${a.kind} — ${a.title}</div><textarea id="dec-note" rows="3" class="w-full rounded-2xl glass-input p-2.5 font-semibold">${suggestion}</textarea><button onclick="confirmDecline('${id}')" class="w-full py-2.5 rounded-2xl bg-rose-600 text-white font-extrabold cursor-pointer">Confirm Decline &amp; Send Comment</button></div>`);
+}
+function confirmDecline(id) {
+  const a = state.approvals.find(x => x.id === id);
+  const note = document.getElementById('dec-note').value.trim() || 'Unable to accommodate at this time.';
+  a.status = 'declined'; a.comment = note;
+  if (a.kind === 'Teacher Leave') state.leaves.unshift({ dates: 'Dec 14–15, 2026', slot: '5:00 AM – 6:00 AM', status: `Declined • Comment: ${note}` });
+  closeModal(); render(); showToast('Declined with comment sent to user', 'amber');
+}
+
+function renderFulfillmentScreen() {
+  const isId = state.fulfillmentTab === 'id';
+  const selectedCount = state.fulfillmentList.filter(f => f.selected).length;
+  return `
+    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 text-xs font-extrabold">
+      <button onclick="state.fulfillmentTab='id'; render();" class="py-2 rounded-xl cursor-pointer ${isId ? 'bg-blue-600 text-white' : 'text-slate-600'}">🪪 ID Cards</button>
+      <button onclick="state.fulfillmentTab='dress'; render();" class="py-2 rounded-xl cursor-pointer ${!isId ? 'bg-blue-600 text-white' : 'text-slate-600'}">👘 Memory Dress</button>
+    </div>
+    <div class="space-y-2">${state.fulfillmentList.map((f, i) => {
+      const val = isId ? f.idStatus : f.dressStatus;
+      return `<div class="glass rounded-2xl p-3 flex items-center justify-between gap-2"><label class="flex items-center gap-2.5 cursor-pointer min-w-0"><input type="checkbox" ${f.selected ? 'checked' : ''} onchange="state.fulfillmentList[${i}].selected=this.checked; render();" class="w-4 h-4 accent-blue-600" /><div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">${f.name}</div><div class="text-[11px] text-slate-500">${f.bgId}</div></div></label><button onclick="toggleFulfill(${i})" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer ${val==='Received' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${val}</button></div>`;
+    }).join('')}</div>
+    <button onclick="sendFulfillPush()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer">🔔 Send Reminder Push ${selectedCount > 0 ? `(${selectedCount} selected)` : '(All Pending)'}</button>
+  `;
+}
+function toggleFulfill(i) { const f = state.fulfillmentList[i]; if (state.fulfillmentTab === 'id') f.idStatus = f.idStatus === 'Received' ? 'Pending' : 'Received'; else f.dressStatus = f.dressStatus === 'Received' ? 'Pending' : 'Received'; render(); }
+function sendFulfillPush() { const cnt = state.fulfillmentList.filter(f => f.selected).length || state.fulfillmentList.filter(f => (state.fulfillmentTab==='id' ? f.idStatus : f.dressStatus) === 'Pending').length; state.fulfillmentList.forEach(f => f.selected = false); render(); showToast(`Collection reminder sent to ${cnt} student(s)!`); }
+
+function renderEventAnnounceScreen() {
+  return `<div class="glass rounded-3xl p-4 space-y-3 text-xs"><h3 class="text-sm font-extrabold text-slate-900">📣 Publish Upcoming BG Parayana</h3><p class="text-slate-600">Pushes a broadcast notification to <strong>all users</strong> and opens RSVP inside Srimad Bhagavad Gita Hub.</p><div class="space-y-2"><label class="block font-extrabold">Venue Name</label><input id="ev-venue" type="text" value="Kanteerava Indoor Stadium, Bengaluru" class="w-full rounded-2xl glass-input p-2.5 font-semibold" /><label class="block font-extrabold">Date &amp; Time</label><input id="ev-date" type="text" value="15 Aug 2027 • 7:00 AM IST" class="w-full rounded-2xl glass-input p-2.5 font-semibold" /></div><button onclick="publishNewEvent()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold glossy-btn cursor-pointer">Publish &amp; Push to All Users 🔔</button></div>`;
+}
+function publishNewEvent() { const venue = document.getElementById('ev-venue').value || 'Datta Peetham, Mysuru', date = document.getElementById('ev-date').value || '15 Aug 2027'; state.subscreen = null; simulateBroadcastEvent(venue, date); }
+
+// ---------- TAB 3: GALLERY ----------
+function renderGalleryTab() {
+  const sc = state.galleryScripture, stats = SCRIPTURE_STATS[sc], q = state.gallerySearch.trim().toLowerCase();
+  let list = GALLERY_STUDENTS.filter(s => s.scriptures.includes(sc) && (state.galleryPhotosLoaded || s.bundled));
+  if (q.length >= 3) list = GALLERY_STUDENTS.filter(s => s.scriptures.includes(sc) && s.name.toLowerCase().includes(q));
+  const fType = state.galleryFilterType, fVal = state.galleryFilterVal;
+  if (fType !== 'all' && fVal !== 'All') {
+    list = list.filter(s => (fType === 'year' && s.year === fVal) || (fType === 'batch' && s.batch === fVal) || (fType === 'ageGroup' && s.ageGroup === fVal) || (fType === 'gender' && s.gender === fVal) || (fType === 'location' && s.location === fVal) || (fType === 'country' && s.country === fVal));
+  }
+  return `
+    <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-white/80 border border-white text-xs font-extrabold">
+      ${[{ k: 'BG', l: 'Bhagavad Gita' }, { k: 'LS', l: 'Lalitha (LS)' }, { k: 'VS', l: 'Vishnu (VS)' }].map(t => `<button onclick="state.galleryScripture='${t.k}'; state.galleryFilterType='all'; state.galleryFilterVal='All'; render();" class="py-1.5 rounded-xl cursor-pointer ${sc===t.k ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600'}">${t.l}</button>`).join('')}
+    </div>
+    <div class="glass-gold rounded-3xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div><div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">${stats.title}</div><div class="text-xl font-extrabold text-slate-900">${stats.total.toLocaleString()} <span class="text-xs font-bold text-amber-800">Memorizers</span></div><div class="text-[11px] font-bold text-slate-600">Age Span: ${stats.minAge} yrs – ${stats.maxAge} yrs</div></div>
+        <button onclick="openSub('scripture_insights','${sc}')" class="px-3 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-extrabold glossy-btn cursor-pointer shrink-0">📊 ${sc} Insights →</button>
+      </div>
+      <div class="relative"><input type="text" value="${state.gallerySearch}" oninput="state.gallerySearch=this.value; render();" placeholder="Search student name (min 3 letters)..." class="w-full rounded-2xl glass-input pl-9 pr-3 py-2 text-xs font-semibold text-slate-800" /><span class="absolute left-3 top-2 text-sm">🔍</span></div>
+      ${q.length > 0 && q.length < 3 ? `<div class="text-[11px] text-amber-900 font-bold">Type at least 3 letters to search...</div>` : ''}
+    </div>
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      ${Object.entries(GALLERY_FILTERS).map(([k, v]) => `<button onclick="state.galleryFilterType='${k}'; state.galleryFilterVal='All'; render();" class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer ${fType === k ? 'bg-blue-600 text-white shadow-sm' : 'glass text-slate-800'}">${v.label}</button>`).join('')}
+    </div>
+    ${fType !== 'all' ? `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${GALLERY_FILTERS[fType].options.map(opt => `<button onclick="state.galleryFilterVal='${opt}'; render();" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap cursor-pointer ${fVal === opt ? 'bg-slate-900 text-white' : 'bg-white/90 border border-blue-200 text-slate-800'}">${opt}</button>`).join('')}</div>` : ''}
+    ${!state.galleryPhotosLoaded ? `
+      <div class="glass-blue rounded-3xl p-3.5 space-y-2 text-xs">
+        <div class="text-slate-800 leading-snug"><strong>Showing Batch 1 sample photos</strong> included with the app for illustration. Total photo album size is <strong>~485 MB</strong> — once downloaded, photos are cached on your phone so you won't need to load them again.</div>
+        <button onclick="loadAllGalleryPhotos()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-extrabold glossy-btn cursor-pointer">${state.galleryLoading ? '⏳ Downloading & caching photos on phone...' : '⬇️ Click here to load all photos (~485 MB)'}</button>
+      </div>
+    ` : `<div class="rounded-2xl px-3 py-2 text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">✓ All photos downloaded &amp; cached on your device — future searches are instant!</div>`}
+    <div class="grid grid-cols-2 gap-2.5">
+      ${list.length === 0 ? `<div class="col-span-2 glass rounded-2xl p-5 text-center text-xs text-slate-600">No memorizers match that filter/search.</div>` : list.map(s => `
+        <div class="glass rounded-3xl p-3 text-center space-y-1.5">
+          <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br ${s.hue} text-white font-extrabold text-base flex items-center justify-center shadow-md border-2 border-white">${s.initials}</div>
+          <div class="text-xs font-extrabold text-slate-900 leading-tight">${s.name}</div>
+          <div class="text-[11px] text-slate-600">Age ${s.age} • ${s.country}</div>
+          <div class="flex flex-wrap justify-center gap-1 pt-0.5">${s.scriptures.map(x => `<span class="px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-900 text-[10px] font-extrabold">${x}</span>`).join('')}<span class="px-1.5 py-0.5 rounded-md bg-white text-slate-600 text-[10px] font-bold border border-slate-200">${s.year}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function loadAllGalleryPhotos() { state.galleryLoading = true; render(); setTimeout(() => { state.galleryLoading = false; state.galleryPhotosLoaded = true; render(); showToast('All photos downloaded & cached on your device!'); }, 650); }
+
+function renderScriptureInsightsScreen() {
+  const sc = state.subParam || 'BG', st = SCRIPTURE_STATS[sc], femPct = Math.round((st.gender.female / st.total) * 100), malePct = 100 - femPct, maxYear = Math.max(...st.years.map(y => y.c));
+  return `
+    <div class="glass-gold rounded-3xl p-4 space-y-1 text-center"><span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">${st.lastUpdated}</span><div class="text-2xl font-extrabold text-slate-900 pt-1">${st.total.toLocaleString()} Memorizers</div><div class="text-xs font-bold text-amber-900">Youngest: ${st.minAge} yrs • Eldest: ${st.maxAge} yrs</div></div>
+    <div class="glass rounded-3xl p-4 space-y-2 text-xs"><h3 class="text-sm font-extrabold text-slate-900">👩👨 Gender Breakdown</h3><div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200"><div style="width:${femPct}%" class="bg-gradient-to-r from-rose-400 to-pink-500"></div><div style="width:${malePct}%" class="bg-gradient-to-r from-blue-500 to-indigo-500"></div></div><div class="flex justify-between font-extrabold"><span class="text-rose-700">Female: ${st.gender.female.toLocaleString()} (${femPct}%)</span><span class="text-blue-800">Male: ${st.gender.male.toLocaleString()} (${malePct}%)</span></div></div>
+    <div class="glass rounded-3xl p-4 space-y-2.5 text-xs"><h3 class="text-sm font-extrabold text-slate-900">🎂 Age Groups (Most Memorizers)</h3><div class="space-y-2">${st.ages.map(a => `<div class="space-y-0.5"><div class="flex justify-between font-bold text-slate-800"><span>${a.label}</span><span>${a.count.toLocaleString()} (${a.pct}%)</span></div><div class="w-full h-2.5 rounded-full bg-blue-100 overflow-hidden"><div style="width:${Math.max(a.pct * 2.2, 4)}%" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600"></div></div></div>`).join('')}</div></div>
+    <div class="glass rounded-3xl p-4 space-y-2.5 text-xs"><h3 class="text-sm font-extrabold text-slate-900">📅 Year-Wise Memorizers</h3><div class="space-y-2">${st.years.map(y => `<div class="flex items-center gap-2"><span class="w-16 font-extrabold text-slate-700 shrink-0">${y.y}</span><div class="flex-1 h-2.5 rounded-full bg-amber-100 overflow-hidden"><div style="width:${Math.max(Math.round((y.c / maxYear) * 100), 5)}%" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500"></div></div><span class="w-12 text-right font-extrabold text-slate-800">${y.c.toLocaleString()}</span></div>`).join('')}</div></div>
+    <div class="glass rounded-3xl p-4 space-y-2 text-xs"><h3 class="text-sm font-extrabold text-slate-900">🌍 Top Locations &amp; Countries</h3><div class="space-y-1.5">${st.locations.map(l => `<div class="flex justify-between bg-white/85 rounded-xl px-3 py-2 font-bold"><span class="text-slate-800">${l.name}</span><span class="text-blue-800">${l.c.toLocaleString()}</span></div>`).join('')}</div></div>
+  `;
+}
+
+// ---------- TAB 4: PROFILE ----------
+function renderProfileTab() {
+  const r = getRoleObj(), hasUploaded = !!state.uploadedPhotoByRole[r.id];
+  return `
+    <div class="glass rounded-3xl p-4 flex items-center gap-3.5">
+      <button onclick="openPhotoUploadModal()" class="relative shrink-0 cursor-pointer" title="Tap to upload your photo">
+        ${hasUploaded ? `<div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-extrabold text-xl flex items-center justify-center border-3 border-white shadow-md">${(r.surname[0] + r.name[0]).toUpperCase()}</div>` : `<div class="w-16 h-16 rounded-full overflow-hidden border-3 border-white shadow-md ring-2 ring-amber-300 bg-white"><img src="${ASSETS.krishna}" alt="Sample Sri Krishna Photo" class="w-full h-full object-cover" /></div>`}
+        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center border-2 border-white shadow">📷</span>
+      </button>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-bold text-slate-500">Surname + Name</div>
+        <div class="text-base font-extrabold text-slate-900 truncate">${r.surname} ${r.name}</div>
+        ${!hasUploaded ? `<button onclick="openPhotoUploadModal()" class="text-[11px] font-extrabold text-blue-700 underline cursor-pointer">Sample Sri Krishna photo • Tap to upload yours</button>` : `<div class="text-[11px] font-bold text-emerald-700">✓ Personal photo uploaded</div>`}
+        <div class="flex flex-wrap gap-1 mt-1.5">
+          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">${r.roleTitle}</span>
+          ${r.bgId ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${r.bgId}</span>` : ''}
+          ${(r.studentIds || []).map(id => `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">${id}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${r.passedMemoryFinal ? `
+      <div class="glass-gold rounded-3xl p-3.5 space-y-1.5">
+        <div class="text-xs font-extrabold text-amber-950">Memory Final Pass — Collection Status</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl bg-white/90 px-2.5 py-2 font-extrabold ${r.idCollected ? 'text-emerald-700' : 'text-amber-800'}">🪪 ID Card: ${r.idCollected ? 'Collected ✓' : 'Pending'}</div>
+          <div class="rounded-xl bg-white/90 px-2.5 py-2 font-extrabold ${r.dressCollected ? 'text-emerald-700' : 'text-amber-800'}">👘 Dress: ${r.dressCollected ? 'Collected ✓' : 'Pending'}</div>
+        </div>
+      </div>
+    ` : ''}
+    <div class="glass rounded-3xl p-4 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Personal Details</h3><span class="text-[11px] text-emerald-700 font-extrabold">Email Verified ✓</span></div>
+      ${[['Gender / DOB', 'Female • 14 May 2014'], ['Address', '42 Datta Nagar, Saraswathipuram'], ['City / State / Pin', 'Mysuru, Karnataka • 570009'], ['Email', `${r.name.toLowerCase().replace(/\s/g,'')}@example.com`]].map(([k, v]) => `<div class="flex justify-between gap-2 py-1 border-b border-blue-100"><span class="text-slate-500 font-semibold">${k}</span><span class="font-extrabold text-slate-800 text-right">${v}</span></div>`).join('')}
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div><div class="text-slate-500 font-semibold">Phone (Country Code)</div><div class="font-extrabold text-slate-900">🇮🇳 +91 98450 12345</div></div>
+        <button onclick="openPhoneChangeModal()" class="px-3 py-1.5 rounded-full bg-blue-100 text-blue-900 font-extrabold text-[11px] cursor-pointer">Change Phone</button>
+      </div>
+    </div>
+  `;
+}
+function openPhotoUploadModal() {
+  const r = getRoleObj();
+  showModal(`<div class="space-y-3 text-center text-xs"><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Upload Your Profile Photo</h3><button onclick="closeModal()" class="text-slate-400 font-bold cursor-pointer">✕</button></div><img src="${ASSETS.krishna}" class="w-20 h-20 mx-auto rounded-full object-cover border-2 border-amber-300 shadow" /><p class="text-slate-600">Sri Krishna's photo is shown as a sample until you upload your own photo.</p><button onclick="state.uploadedPhotoByRole['${r.id}']=true; closeModal(); render(); showToast('Personal photo uploaded successfully!');" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold glossy-btn cursor-pointer">📷 Choose &amp; Upload My Photo</button></div>`);
+}
+function openPhoneChangeModal() {
+  showModal(`<div class="space-y-3 text-xs"><div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Change Phone Number</h3><button onclick="closeModal()" class="text-slate-400 font-bold cursor-pointer">✕</button></div><p class="text-slate-600">Sends an <strong>OTP code to your verified Email</strong> and notifies Admin automatically.</p><div class="flex gap-2"><select class="rounded-2xl glass-input p-2 font-extrabold"><option>🇮🇳 +91</option><option>🇺🇸 +1</option><option>🇦🇪 +971</option></select><input type="tel" value="98450 54321" class="flex-1 rounded-2xl glass-input p-2 font-semibold" /></div><button onclick="closeModal(); showToast('Email OTP sent! Admin notified of phone update.');" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold glossy-btn cursor-pointer">Send Email OTP &amp; Update</button></div>`);
+}
+
+function renderNotificationsScreen() {
+  return `<div class="space-y-2.5">${state.notifications.map(n => `<button onclick="if('${n.deepLink}'==='bg_hub'){state.tab='home';openSub('bg_hub');}else if(getRoleObj().tabs===4){setTab('dashboard');}else{goBack();}" class="w-full glass rounded-3xl p-3.5 text-left space-y-1 cursor-pointer hover:bg-white"><div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">${n.tag}</span><span class="text-[11px] text-slate-500">${n.time}</span></div><div class="text-xs font-extrabold text-slate-900">${n.title}</div><div class="text-xs text-slate-600">${n.body}</div></button>`).join('')}</div>`;
+}
+function renderContactScreen() {
+  const coords = [{ name: 'Smt. Annapurna Devi', role: 'Global BG Coordinator', phone: '+91 98450 11122', init: 'AD', hue: 'from-blue-500 to-indigo-600' }, { name: 'Sri Venkat Rao', role: 'North America Coordinator', phone: '+1 (469) 555-0194', init: 'VR', hue: 'from-amber-400 to-orange-500' }, { name: 'Smt. Gayatri Murthy', role: 'Exams & Certificates Desk', phone: '+91 98450 33344', init: 'GM', hue: 'from-rose-400 to-pink-500' }];
+  return `<div class="space-y-2.5"><div class="glass-gold rounded-3xl p-3.5 text-center text-xs"><div class="font-extrabold text-slate-900">Avadhoota Datta Peetham • Mysuru, India</div><div class="text-slate-600 mt-0.5">SGS Gita International Foundation Trust (SGS GIFT)</div></div>${coords.map(c => `<div class="glass rounded-3xl p-3.5 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-full bg-gradient-to-br ${c.hue} text-white font-extrabold text-sm flex items-center justify-center shrink-0 border-2 border-white shadow">${c.init}</div><div class="min-w-0"><div class="text-xs font-extrabold text-slate-900 truncate">${c.name}</div><div class="text-[11px] text-slate-500">${c.role}</div><div class="text-[11px] font-extrabold text-blue-800 mt-0.5">${c.phone}</div></div></div><button onclick="showToast('Calling ${c.name}...', 'blue')" class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center cursor-pointer">📞</button></div>`).join('')}</div>`;
+}
+function renderFeedbackScreen() {
+  return `<div class="glass rounded-3xl p-4 space-y-3 text-xs"><h3 class="text-sm font-extrabold text-slate-900">💬 Suggestions &amp; Feedback</h3><p class="text-slate-600">Share your ideas to help make the SGS Gita app even better for kids, learners, and teachers.</p><textarea rows="4" placeholder="Write your suggestion here..." class="w-full rounded-2xl glass-input p-3 font-semibold"></textarea><button onclick="goBack(); showToast('Thank you! Your feedback has been submitted.');" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold glossy-btn cursor-pointer">Submit Feedback</button></div>`;
+}
+
+// ---------- RIGHT CONTEXT PANEL ----------
+function renderContextPanel() {
+  const r = getRoleObj();
+  document.getElementById('ctx-role-badge').textContent = r.roleTitle;
+  document.getElementById('ctx-title').textContent = `${r.label} Experience (v3)`;
+  document.getElementById('ctx-desc').textContent = r.desc;
+  document.getElementById('ctx-bullets').innerHTML = r.bullets.map(b => `<div class="flex items-start gap-2"><span class="text-[var(--primary)] font-bold">✓</span><span>${b}</span></div>`).join('');
+
+  const jumps = [
+    { label: 'Home (Veena + Deities)', fn: `setTab('home')` },
+    { label: 'BG Hub (#6 Chooser + #8 Meanings)', fn: `state.tab='home'; openSub('bg_hub')` },
+    { label: '8-Step Bal Krishna Path (#7)', fn: `state.tab='home'; openSub('memory_path', null, 'bg_hub')` },
+    { label: 'Fluent Path Details', fn: `state.tab='home'; openSub('fluent_path', null, 'bg_hub')` },
+    { label: 'Intro Journey (#4) & Story (#2)', fn: `state.tab='home'; openSub('intro')` },
+    { label: 'Gallery + Insights', fn: `setTab('gallery')` },
+    { label: 'Profile', fn: `setTab('profile')` }
+  ];
+  if (r.tabs === 4) jumps.unshift({ label: `${r.label} Dashboard`, fn: `setTab('dashboard')` });
+
+  document.getElementById('quick-jumps').innerHTML = jumps.map(j => `<button onclick="${j.fn}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">${j.label}</button>`).join('');
+}
+
+render();
+</script>
+</body>
+</html>
